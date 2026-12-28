@@ -786,4 +786,111 @@ function nextChar(){charIdx=(charIdx+1)%(drawLang==='ar'?arChars:enChars).length
 function updateDrawGuide(){const ch=(drawLang==='ar'?arChars:enChars)[charIdx];document.getElementById('drawGuide').innerText='يلا ارسم الحرف: '+ch;clearCanvas();ctx.font='bold 180px Tahoma';ctx.fillStyle='#e7e7e7';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,160,160)}
 function clearCanvas(){ctx.clearRect(0,0,320,320)}
 function pos(e){const r=canvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*canvas.width/r.width,y:(t.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineWidth=8;ctx.lineCap='round';ctx.strokeStyle='#ff6b6b';ctx.lineTo(p.x,p.y);ctx.stroke()});
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+
+function initMemory(){
+ const icons=['🍎','🍌','🐱','🦁','🚗','🐟'];
+ const deck=[...icons,...icons].sort(()=>Math.random()-.5),g=document.getElementById('memoryGrid');
+ g.innerHTML='';memFlipped=[];
+ deck.forEach(icon=>{
+  const c=document.createElement('div');c.className='mem';c.dataset.icon=icon;c.innerText='❔';
+  c.onclick=()=>{
+   if(c.classList.contains('flipped')||memFlipped.length===2)return;
+   c.classList.add('flipped');c.innerText=icon;memFlipped.push(c);
+   if(memFlipped.length===2){
+    if(memFlipped[0].dataset.icon===memFlipped[1].dataset.icon){addPoints(5);memFlipped=[]}
+    else setTimeout(()=>{memFlipped.forEach(x=>{x.classList.remove('flipped');x.innerText='❔'});memFlipped=[]},750);
+   }
+  };
+  g.appendChild(c);
+ });
+}
+
+const juzAmma=[['النبأ',78],['النازعات',79],['عبس',80],['التكوير',81],['الانفطار',82],['المطففين',83],['الانشقاق',84],['البروج',85],['الطارق',86],['الأعلى',87],['الغاشية',88],['الفجر',89],['البلد',90],['الشمس',91],['الليل',92],['الضحى',93],['الشرح',94],['التين',95],['العلق',96],['القدر',97],['البينة',98],['الزلزلة',99],['العاديات',100],['القارعة',101],['التكاثر',102],['العصر',103],['الهمزة',104],['الفيل',105],['قريش',106],['الماعون',107],['الكوثر',108],['الكافرون',109],['النصر',110],['المسد',111],['الإخلاص',112],['الفلق',113],['الناس',114]];
+function setupQuran(){
+ const s=document.getElementById('surahSelect');
+ if(!s||s.options.length)return;
+ juzAmma.forEach(([name,n])=>{const o=document.createElement('option');o.value=n;o.textContent='سورة '+name;s.appendChild(o)});
+ loadSurah(78);
+}
+async function loadSurah(n){
+ const status=document.getElementById('quranStatus'),container=document.getElementById('quranContainer'),audio=document.getElementById('quranAudio');
+ status.innerText='جاري تحميل السورة...';container.innerHTML='';audio.removeAttribute('src');audio.load();
+ try{
+  const [q,a]=await Promise.all([
+   fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`),
+   fetch(`https://api.mp3quran.net/v4/recitations/mahmoud-husary/r1/surahs/${n}`)
+  ]);
+  if(!q.ok||!a.ok)throw new Error('err');
+  const qj=await q.json(),aj=await a.json();
+  const surah=qj.data,verses=surah.ayahs.map(x=>x.text+' ۝'+x.numberInSurah).join(' ');
+  const d=document.createElement('div');d.className='surah';
+  d.innerHTML=`<h3>سورة ${surah.name}</h3><div class="ayah">${verses}</div>`;
+  container.appendChild(d);
+  const file=aj.data.files.mp3_64?.url||aj.data.files.original?.url;
+  if(!file)throw new Error('no audio');
+  audio.src=file;status.innerText='تلاوة الشيخ محمود خليل الحصري – حفص عن عاصم.';audio.load();
+ }catch(e){status.innerText='تعذر تحميل السورة، تأكد من الإنترنت.'}
+}
+
+function normalize(s){return s.trim().replace(/[ـًٌٍَُِّْٰٱ]/g,'').replace(/[،,]/g,' ').replace(/\s+/g,' ')}
+function renderHomework(){
+ const level=levels[userData.level],box=document.getElementById('homeworkQuestions');
+ document.getElementById('hwLevel').innerText=`المستوى: ${level.name} | عدد الأسئلة: ${level.homework.length}`;
+ document.getElementById('hwInstruction').innerText='حل كل الأسئلة ثم اضغط «تأكيد الواجب» لفتح الملاهي.';
+ box.innerHTML='';
+ level.homework.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='hw-question';
+  const label=document.createElement('label');label.textContent=(i+1)+'. '+q.q;
+  const input=document.createElement('input');input.type='text';input.id='hw_'+i;input.autocomplete='off';input.placeholder='اكتب إجابتك هنا';
+  d.append(label,input);box.appendChild(d);
+ });
+ const done=userData.hwDoneDate===today();
+ document.getElementById('hwStatusMsg').innerText=done?'🎉 واجب النهارده متسجل صح والملاهي مفتوحة.':'لسه الواجب مستني إجاباتك.';
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function submitHomework(){
+ const qs=levels[userData.level].homework;let wrong=[];
+ qs.forEach((q,i)=>{
+  const el=document.getElementById('hw_'+i);
+  const ok=q.a.some(a=>normalize(a)===normalize(el.value));
+  el.style.borderColor=ok?'#25a55b':'#e74c3c';
+  if(!ok)wrong.push(i+1);
+ });
+ const msg=document.getElementById('hwStatusMsg');
+ if(wrong.length){msg.style.color='#c0392b';msg.innerText='فيه خطأ في السؤال رقم '+wrong.join(' و');speak('فيه إجابة غلط، حاول تاني');return}
+ if(userData.hwDoneDate!==today()){userData.hwDoneDate=today();addPoints(25)}
+ save();msg.style.color='green';msg.innerText='عاش يا بطل! الواجب كله صح والملاهي اتفتحت 🎉';
+ checkAmusementLock();
+}
+function checkAmusementLock(){
+ const ok=userData&&userData.hwDoneDate===today();
+ document.getElementById('amusementLocked').classList.toggle('hidden',!!ok);
+ document.getElementById('amusementUnlocked').classList.toggle('hidden',!ok);
+}
+
+function startBalloonGame(){
+ score=0;document.getElementById('gameScore').innerText='0';
+ const area=document.getElementById('gameArea');area.innerHTML='';clearInterval(gameTimer);
+ gameTimer=setInterval(()=>{
+  const b=document.createElement('div');b.className='balloon';
+  b.textContent=['🎈','⭐','🎁'][Math.floor(Math.random()*3)];
+  b.style.left=Math.random()*Math.max(0,area.clientWidth-48)+'px';b.style.bottom='0';
+  b.onclick=()=>{score++;document.getElementById('gameScore').innerText=score;if(score%10===0)addPoints(20);b.remove()};
+  area.appendChild(b);
+  let y=0;const rise=setInterval(()=>{y+=3.5;b.style.bottom=y+'px';if(y>area.clientHeight){clearInterval(rise);b.remove()}},40);
+ },750);
+}
+
+function shareProgressWA(){
+ const msg=`إنجاز طفل حضانة نور الحياة 🌟%0Aالطفل: ${encodeURIComponent(userData.childName)}%0Aالمستوى: ${encodeURIComponent(levels[userData.level].name)}%0Aالنقاط: ${userData.points||0}`;
+ window.open('https://wa.me/?text='+msg,'_blank');
+}
+if(userData)initApp();
+</script>
+</body>
+</html>
+
