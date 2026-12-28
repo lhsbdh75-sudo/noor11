@@ -285,22 +285,26 @@ canvas{max-width:100%;border:3px dashed var(--s);border-radius:14px;touch-action
 </div>
 
 <script>
-const STORE='noor_user_v7';
+window.addEventListener('error',function(e){console.warn('UI guard:',e.message)});
+const STORE='noor_user_v8';
 const CERT_TARGET=10000;
-let userData=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('noor_user_v6')||localStorage.getItem('noor_user_v5')||localStorage.getItem('noor_user_v4')||localStorage.getItem('noor_user_v3')||localStorage.getItem('noor_user_v2')||localStorage.getItem('noor_user')||'null');
+let userData=null;
+try{
+ const raw=localStorage.getItem(STORE)||localStorage.getItem('noor_user_v7')||localStorage.getItem('noor_user_v6')||localStorage.getItem('noor_user_v5')||localStorage.getItem('noor_user_v4')||localStorage.getItem('noor_user_v3')||localStorage.getItem('noor_user_v2')||localStorage.getItem('noor_user');
+ userData=raw?JSON.parse(raw):null;
+}catch(_){userData=null}
 if(userData){
  userData.level=({'2-3':'buds','kg1':'kg1','kg2':'kg2','kg3':'kg3'}[userData.level]||userData.level||'buds');
  userData.points=userData.points||0;
  userData.hwDay=userData.hwDay||1;
  userData.hwDoneDate=userData.hwDoneDate||'';
  userData.usedMath=userData.usedMath||[];
- localStorage.setItem(STORE,JSON.stringify(userData));
+ try{localStorage.setItem(STORE,JSON.stringify(userData))}catch(_){}
 }
 let currentWord='',dictIndex=0,memFlipped=[],gameTimer=null,score=0,mathStreak=0,currentMath=null,mathOpTurn=0;
 let historyTestRound=0,historyAnsweredCount=0,historyCorrectCount=0,historyResultAwarded=false;
 let currentMultTable=1;
 
-// واجب متنوع: 7 أسئلة (البراعم - 2 ابتدائي) و15 سؤال (3 - 6 ابتدائي)
 const baseHomework={
  buds:[
   {q:'اكتب كلمة: أم',a:['أم']},{q:'اكتب حرف: ب',a:['ب']},{q:'اكتب كلمة: باب',a:['باب']},
@@ -375,42 +379,53 @@ const historyBank={
  g6:{subject:'الدراسات الاجتماعية – الصف السادس الابتدائي',tests:[[{q:'الركيزة الأساسية لأي نهضة حديثة هي:',c:['العلم والتعليم','إهمال الموارد','العزلة'],a:'العلم والتعليم'},{q:'لماذا نعتمد على الوثائق التاريخية؟',c:['للتأكد من صحة الأحداث','للتسلية فقط','لتغيير الحقائق'],a:'للتأكد من صحة الأحداث'},{q:'يمتد الوطن العربي بين قارتي:',c:['آسيا وإفريقيا','أوروبا وأستراليا','أمريكا وآسيا'],a:'آسيا وإفريقيا'},{q:'أكبر دولة عربية من حيث المساحة:',c:['الجزائر','مصر','لبنان'],a:'الجزائر'},{q:'أصغر دولة عربية من حيث المساحة:',c:['البحرين','السعودية','السودان'],a:'البحرين'},{q:'المضيق الذي يربط الخليج العربي بخليج عمان:',c:['مضيق هرمز','باب المندب','جبل طارق'],a:'مضيق هرمز'},{q:'المضيق الذي يربط البحر الأحمر بخليج عدن:',c:['باب المندب','هرمز','السويس'],a:'باب المندب'},{q:'القارة التي يقع بها معظم سكان الوطن العربي:',c:['إفريقيا','آسيا','أوروبا'],a:'إفريقيا'},{q:'تُعد الزراعة في الوطن العربي مهمة لتوفير:',c:['الغذاء وفرص العمل','التصحر','الحروب'],a:'الغذاء وفرص العمل'},{q:'أكثر الحيوانات انتشاراً في المراعي العربية:',c:['الأغنام والماعز','البطريق','الدب القطبي'],a:'الأغنام والماعز'},{q:'يقع المسجد الأقصى في دولة:',c:['فلسطين','تونس','اليمن'],a:'فلسطين'},{q:'تأسست جامعة الدول العربية في مدينة:',c:['القاهرة','الرياض','الرباط'],a:'القاهرة'},{q:'من الأهمية الاستراتيجية للوطن العربي تحكمه في:',c:['ممرات مائية مهمة','القطب الشمالي','الأمازون'],a:'ممرات مائية مهمة'},{q:'المناخ السائد في معظم الوطن العربي هو:',c:['الصحراوي الحار','القطبي','الجليدي'],a:'الصحراوي الحار'},{q:'من العوامل الطبيعية لقيام الصناعة:',c:['المواد الخام ومصادر الطاقة','الأمية','العزلة'],a:'المواد الخام ومصادر الطاقة'},{q:'تساعد السياحة في زيادة:',c:['الدخل القومي','البطالة','الفقر'],a:'الدخل القومي'},{q:'من أهم الحبوب الغذائية في الوطن العربي:',c:['القمح','القطن','قصب السكر'],a:'القمح'},{q:'تستخدم الطاقة المتجددة لتقليل:',c:['التلوث','الإنتاج','الكهرباء'],a:'التلوث'},{q:'البيئة الساحلية تطل على:',c:['البحار والمحيطات','الجبال فقط','الأودية الجافة'],a:'البحار والمحيطات'},{q:'مضيق جبل طارق يربط البحر المتوسط بـ:',c:['المحيط الأطلسي','البحر الأحمر','الخليج العربي'],a:'المحيط الأطلسي'}]]}
 };
 
-function save(){localStorage.setItem(STORE,JSON.stringify(userData))}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(userData))}catch(_){}}
 function saveLogin(){
- const parentName=document.getElementById('parentName').value.trim(),childName=document.getElementById('childName').value.trim(),parentPhone=document.getElementById('parentPhone').value.trim();
+ const parentName=(document.getElementById('parentName')?.value||'').trim();
+ const childName=(document.getElementById('childName')?.value||'').trim();
+ const parentPhone=(document.getElementById('parentPhone')?.value||'').trim();
+ const level=document.getElementById('childLevel')?.value||'buds';
  if(!parentName||!childName||!parentPhone){alert('من فضلك اكتب اسم ولي الأمر واسم الطفل ورقم التليفون.');return}
- userData={parentName,childName,parentPhone,level:document.getElementById('childLevel').value,points:0,hwDay:1,hwDoneDate:'',usedMath:[]};save();initApp();
+ userData={parentName,childName,parentPhone,level,points:0,hwDay:1,hwDoneDate:'',usedMath:[]};
+ save();
+ document.getElementById('loginScreen')?.classList.add('hidden');
+ document.getElementById('mainApp')?.classList.remove('hidden');
+ initApp();
 }
 function initApp(){
  if(!userData)return;
- document.getElementById('loginScreen').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');
- document.getElementById('levelSwitcher').value=userData.level;
+ document.getElementById('loginScreen')?.classList.add('hidden');
+ document.getElementById('mainApp')?.classList.remove('hidden');
+ const sw=document.getElementById('levelSwitcher');
+ if(sw)sw.value=userData.level;
  applyLevelVisibility();updateBadge();setupDictation();generateMathQuestion();renderMultiplicationSection();renderNumbersRange(1,100);renderHistory();renderAnimals();setDrawLang('ar');initMemory();setupQuran();renderHomework();checkAmusementLock();updateCertificateUI();
 }
 function applyLevelVisibility(){
  const isHistory=['g4','g5','g6'].includes(userData.level);
- document.getElementById('tabBtnHistory').classList.toggle('hidden',!isHistory);
+ document.getElementById('tabBtnHistory')?.classList.toggle('hidden',!isHistory);
  const activeTab=document.querySelector('.tab.active');
  if(!isHistory && activeTab && activeTab.id==='tabBtnHistory')showTab('dictation',document.querySelector('.tab'));
 }
-function updateBadge(){document.getElementById('userBadge').innerText=`الطفل: ${userData.childName} | ${levels[userData.level].name} | النقاط: ${userData.points||0}`}
+function updateBadge(){const el=document.getElementById('userBadge');if(el)el.innerText=`الطفل: ${userData.childName} | ${levels[userData.level].name} | النقاط: ${userData.points||0}`}
 function addPoints(n){userData.points=(userData.points||0)+n;save();updateBadge();updateCertificateUI()}
 function changeLevel(v){userData.level=v;userData.hwDoneDate='';mathStreak=0;historyTestRound=0;save();applyLevelVisibility();setupDictation();generateMathQuestion();renderMultiplicationSection();renderHistory();renderHomework();updateBadge();checkAmusementLock();updateCertificateUI()}
-function resetAccount(){if(confirm('تغيير الحساب؟ سيتم حذف بيانات هذا الحساب من هذا الجهاز.')){localStorage.removeItem(STORE);location.reload()}}
+function resetAccount(){if(confirm('تغيير الحساب؟ سيتم حذف بيانات هذا الحساب من هذا الجهاز.')){try{localStorage.removeItem(STORE)}catch(_){}location.reload()}}
 function showTab(id,btn){
  document.querySelectorAll('section[id^="tab-"]').forEach(x=>x.classList.add('hidden'));
- document.getElementById('tab-'+id).classList.remove('hidden');
+ document.getElementById('tab-'+id)?.classList.remove('hidden');
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
  if(btn)btn.classList.add('active');
  if(id==='amusement')checkAmusementLock();
  if(id==='certificate')updateCertificateUI();
- if(id==='quran'&&!document.getElementById('surahSelect').options.length)setupQuran();
+ if(id==='quran'&&!document.getElementById('surahSelect')?.options.length)setupQuran();
 }
 function speak(text,lang='ar-EG'){
- if(!('speechSynthesis'in window))return;
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.88;
- const voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase()==='ar-eg')||voices.find(x=>x.lang.toLowerCase().startsWith('ar'));
- if(v)u.voice=v;speechSynthesis.speak(u);
+ try{
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.88;
+  const voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase()==='ar-eg')||voices.find(x=>x.lang.toLowerCase().startsWith('ar'));
+  if(v)u.voice=v;speechSynthesis.speak(u);
+ }catch(_){}
 }
 
 function setupDictation(){const l=levels[userData.level];document.getElementById('dictationLevelLabel').innerText='المستوى: '+l.name;dictIndex=0;currentWord=l.dict[0];document.getElementById('dictationResult').innerText='';document.getElementById('dictationInput').value=''}
@@ -513,28 +528,30 @@ function renderAnimals(){const g=document.getElementById('animalsGrid');g.innerH
 
 function updateCertificateUI(){
  if(!userData)return;const pts=userData.points||0,unlocked=pts>=CERT_TARGET;
- document.getElementById('certLocked').classList.toggle('hidden',unlocked);document.getElementById('certUnlocked').classList.toggle('hidden',!unlocked);
- const pct=Math.min(100,Math.round((pts/CERT_TARGET)*100));document.getElementById('certProgressBar').style.width=pct+'%';
- document.getElementById('certProgressText').innerText=`نقاطك الحالية: ${pts} / ${CERT_TARGET} (${pct}%)`;
+ document.getElementById('certLocked')?.classList.toggle('hidden',unlocked);document.getElementById('certUnlocked')?.classList.toggle('hidden',!unlocked);
+ const pct=Math.min(100,Math.round((pts/CERT_TARGET)*100));const bar=document.getElementById('certProgressBar');if(bar)bar.style.width=pct+'%';
+ const pt=document.getElementById('certProgressText');if(pt)pt.innerText=`نقاطك الحالية: ${pts} / ${CERT_TARGET} (${pct}%)`;
  if(unlocked){document.getElementById('certChildName').innerText=userData.childName;document.getElementById('certPoints').innerText=pts;document.getElementById('certLevel').innerText=levels[userData.level].name;document.getElementById('certDate').innerText=today()}
 }
 function downloadCertificatePDF(){window.print()}
 
 const arChars='أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.split(''),enChars='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');let drawLang='ar',charIdx=0,drawing=false;
-const canvas=document.getElementById('drawCanvas'),ctx=canvas.getContext('2d');
+const canvas=document.getElementById('drawCanvas'),ctx=canvas?.getContext('2d')||null;
 function setDrawLang(l){drawLang=l;charIdx=0;updateDrawGuide()}
 function nextChar(){charIdx=(charIdx+1)%(drawLang==='ar'?arChars:enChars).length;updateDrawGuide()}
-function updateDrawGuide(){const ch=(drawLang==='ar'?arChars:enChars)[charIdx];document.getElementById('drawGuide').innerText='يلا ارسم الحرف: '+ch;clearCanvas();ctx.font='bold 180px Tahoma';ctx.fillStyle='#e7e7e7';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,160,160)}
-function clearCanvas(){ctx.clearRect(0,0,320,320)}
+function updateDrawGuide(){if(!ctx)return;const ch=(drawLang==='ar'?arChars:enChars)[charIdx];document.getElementById('drawGuide').innerText='يلا ارسم الحرف: '+ch;clearCanvas();ctx.font='bold 180px Tahoma';ctx.fillStyle='#e7e7e7';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,160,160)}
+function clearCanvas(){if(ctx)ctx.clearRect(0,0,320,320)}
 function pos(e){const r=canvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*canvas.width/r.width,y:(t.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineWidth=8;ctx.lineCap='round';ctx.strokeStyle='#ff6b6b';ctx.lineTo(p.x,p.y);ctx.stroke()});
-canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+if(canvas){
+ canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+ canvas.addEventListener('pointermove',e=>{if(!drawing||!ctx)return;const p=pos(e);ctx.lineWidth=8;ctx.lineCap='round';ctx.strokeStyle='#ff6b6b';ctx.lineTo(p.x,p.y);ctx.stroke()});
+ canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+}
 
 function initMemory(){const icons=['🍎','🍌','🐱','🦁','🚗','🐟'];const deck=[...icons,...icons].sort(()=>Math.random()-.5),g=document.getElementById('memoryGrid');g.innerHTML='';memFlipped=[];deck.forEach(icon=>{const c=document.createElement('div');c.className='mem';c.dataset.icon=icon;c.innerText='❔';c.onclick=()=>{if(c.classList.contains('flipped')||memFlipped.length===2)return;c.classList.add('flipped');c.innerText=icon;memFlipped.push(c);if(memFlipped.length===2){if(memFlipped[0].dataset.icon===memFlipped[1].dataset.icon){addPoints(5);memFlipped=[]}else setTimeout(()=>{memFlipped.forEach(x=>{x.classList.remove('flipped');x.innerText='❔'});memFlipped=[]},750)}};g.appendChild(c)})}
 
 const juzAmma=[['النبأ',78],['النازعات',79],['عبس',80],['التكوير',81],['الانفطار',82],['المطففين',83],['الانشقاق',84],['البروج',85],['الطارق',86],['الأعلى',87],['الغاشية',88],['الفجر',89],['البلد',90],['الشمس',91],['الليل',92],['الضحى',93],['الشرح',94],['التين',95],['العلق',96],['القدر',97],['البينة',98],['الزلزلة',99],['العاديات',100],['القارعة',101],['التكاثر',102],['العصر',103],['الهمزة',104],['الفيل',105],['قريش',106],['الماعون',107],['الكوثر',108],['الكافرون',109],['النصر',110],['المسد',111],['الإخلاص',112],['الفلق',113],['الناس',114]];
-function setupQuran(){const s=document.getElementById('surahSelect');if(s.options.length)return;juzAmma.forEach(([name,n])=>{const o=document.createElement('option');o.value=n;o.textContent='سورة '+name;s.appendChild(o)});loadSurah(78)}
+function setupQuran(){const s=document.getElementById('surahSelect');if(!s||s.options.length)return;juzAmma.forEach(([name,n])=>{const o=document.createElement('option');o.value=n;o.textContent='سورة '+name;s.appendChild(o)});loadSurah(78)}
 async function loadSurah(n){
  const status=document.getElementById('quranStatus'),container=document.getElementById('quranContainer'),audio=document.getElementById('quranAudio');status.innerText='جاري تحميل السورة...';container.innerHTML='';audio.removeAttribute('src');audio.load();
  try{
@@ -554,9 +571,4 @@ function renderHomework(){
  box.innerHTML='';level.homework.forEach((q,i)=>{const d=document.createElement('div');d.className='hw-question';const label=document.createElement('label');label.textContent=(i+1)+'. '+q.q;const input=document.createElement('input');input.type='text';input.id='hw_'+i;input.autocomplete='off';input.placeholder='اكتب إجابتك هنا';d.append(label,input);box.appendChild(d)});
  const done=userData.hwDoneDate===today();document.getElementById('hwStatusMsg').innerText=done?'🎉 واجب النهارده متسجل صح والملاهي مفتوحة.':'لسه الواجب مستني إجاباتك.';
 }
-function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function submitHomework(){
- const qs=levels[userData.level].homework;let wrong=[];
- qs.forEach((q,i)=>{const el=document.getElementById('hw_'+i);const ok=q.a.some(a=>normalize(a)===normalize(el.value));el.style.borderColor=ok?'#25a55b':'#e74c3c';if(!ok)wrong.push(i+1)});
- const msg=document.getElementById('hwStatusMsg');
- if(wrong.length){msg.style.color='#c0392b';msg.innerTe
+functio
