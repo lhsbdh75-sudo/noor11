@@ -78,22 +78,25 @@ canvas{max-width:100%;border:3px dashed var(--s);border-radius:14px;touch-action
 <div id="loginScreen" class="card" style="margin-top:35px">
 <h1 style="color:var(--p)">🌟 أهلاً بكم في حضانة نور الحياة 🌟</h1>
 <p>تسجيل بيانات ولي الأمر والطفل مرة واحدة</p>
-<input id="parentName" placeholder="اسم ولي الأمر" autocomplete="name">
-<input id="childName" placeholder="اسم الطفل">
-<input id="parentPhone" type="tel" inputmode="tel" placeholder="رقم هاتف ولي الأمر">
-<select id="childLevel">
-  <option value="buds">البراعم (2–3 سنوات)</option>
-  <option value="kg1">KG1</option>
-  <option value="kg2">KG2</option>
-  <option value="kg3">KG3</option>
-  <option value="g1">1 ابتدائي</option>
-  <option value="g2">2 ابتدائي</option>
-  <option value="g3">3 ابتدائي</option>
-  <option value="g4">4 ابتدائي</option>
-  <option value="g5">5 ابتدائي</option>
-  <option value="g6">6 ابتدائي</option>
-</select>
-<button class="btn primary" onclick="saveLogin()">دخول وحفظ البيانات</button>
+<form id="loginForm" onsubmit="event.preventDefault();saveLogin();">
+  <input id="parentName" placeholder="اسم ولي الأمر" autocomplete="name">
+  <input id="childName" placeholder="اسم الطفل">
+  <input id="parentPhone" type="tel" inputmode="tel" placeholder="رقم هاتف ولي الأمر">
+  <select id="childLevel">
+    <option value="buds">البراعم (2–3 سنوات)</option>
+    <option value="kg1">KG1</option>
+    <option value="kg2">KG2</option>
+    <option value="kg3">KG3</option>
+    <option value="g1">1 ابتدائي</option>
+    <option value="g2">2 ابتدائي</option>
+    <option value="g3">3 ابتدائي</option>
+    <option value="g4">4 ابتدائي</option>
+    <option value="g5">5 ابتدائي</option>
+    <option value="g6">6 ابتدائي</option>
+  </select>
+  <button id="loginSubmitBtn" type="submit" class="btn primary">دخول وحفظ البيانات</button>
+</form>
+<p id="loginErr" class="feedback" style="color:#c0392b"></p>
 </div>
 
 <div id="mainApp" class="hidden">
@@ -285,22 +288,9 @@ canvas{max-width:100%;border:3px dashed var(--s);border-radius:14px;touch-action
 </div>
 
 <script>
-window.addEventListener('error',function(e){console.warn('UI guard:',e.message)});
-const STORE='noor_user_v8';
+const STORE='noor_user_v9';
 const CERT_TARGET=10000;
 let userData=null;
-try{
- const raw=localStorage.getItem(STORE)||localStorage.getItem('noor_user_v7')||localStorage.getItem('noor_user_v6')||localStorage.getItem('noor_user_v5')||localStorage.getItem('noor_user_v4')||localStorage.getItem('noor_user_v3')||localStorage.getItem('noor_user_v2')||localStorage.getItem('noor_user');
- userData=raw?JSON.parse(raw):null;
-}catch(_){userData=null}
-if(userData){
- userData.level=({'2-3':'buds','kg1':'kg1','kg2':'kg2','kg3':'kg3'}[userData.level]||userData.level||'buds');
- userData.points=userData.points||0;
- userData.hwDay=userData.hwDay||1;
- userData.hwDoneDate=userData.hwDoneDate||'';
- userData.usedMath=userData.usedMath||[];
- try{localStorage.setItem(STORE,JSON.stringify(userData))}catch(_){}
-}
 let currentWord='',dictIndex=0,memFlipped=[],gameTimer=null,score=0,mathStreak=0,currentMath=null,mathOpTurn=0;
 let historyTestRound=0,historyAnsweredCount=0,historyCorrectCount=0,historyResultAwarded=false;
 let currentMultTable=1;
@@ -379,37 +369,49 @@ const historyBank={
  g6:{subject:'الدراسات الاجتماعية – الصف السادس الابتدائي',tests:[[{q:'الركيزة الأساسية لأي نهضة حديثة هي:',c:['العلم والتعليم','إهمال الموارد','العزلة'],a:'العلم والتعليم'},{q:'لماذا نعتمد على الوثائق التاريخية؟',c:['للتأكد من صحة الأحداث','للتسلية فقط','لتغيير الحقائق'],a:'للتأكد من صحة الأحداث'},{q:'يمتد الوطن العربي بين قارتي:',c:['آسيا وإفريقيا','أوروبا وأستراليا','أمريكا وآسيا'],a:'آسيا وإفريقيا'},{q:'أكبر دولة عربية من حيث المساحة:',c:['الجزائر','مصر','لبنان'],a:'الجزائر'},{q:'أصغر دولة عربية من حيث المساحة:',c:['البحرين','السعودية','السودان'],a:'البحرين'},{q:'المضيق الذي يربط الخليج العربي بخليج عمان:',c:['مضيق هرمز','باب المندب','جبل طارق'],a:'مضيق هرمز'},{q:'المضيق الذي يربط البحر الأحمر بخليج عدن:',c:['باب المندب','هرمز','السويس'],a:'باب المندب'},{q:'القارة التي يقع بها معظم سكان الوطن العربي:',c:['إفريقيا','آسيا','أوروبا'],a:'إفريقيا'},{q:'تُعد الزراعة في الوطن العربي مهمة لتوفير:',c:['الغذاء وفرص العمل','التصحر','الحروب'],a:'الغذاء وفرص العمل'},{q:'أكثر الحيوانات انتشاراً في المراعي العربية:',c:['الأغنام والماعز','البطريق','الدب القطبي'],a:'الأغنام والماعز'},{q:'يقع المسجد الأقصى في دولة:',c:['فلسطين','تونس','اليمن'],a:'فلسطين'},{q:'تأسست جامعة الدول العربية في مدينة:',c:['القاهرة','الرياض','الرباط'],a:'القاهرة'},{q:'من الأهمية الاستراتيجية للوطن العربي تحكمه في:',c:['ممرات مائية مهمة','القطب الشمالي','الأمازون'],a:'ممرات مائية مهمة'},{q:'المناخ السائد في معظم الوطن العربي هو:',c:['الصحراوي الحار','القطبي','الجليدي'],a:'الصحراوي الحار'},{q:'من العوامل الطبيعية لقيام الصناعة:',c:['المواد الخام ومصادر الطاقة','الأمية','العزلة'],a:'المواد الخام ومصادر الطاقة'},{q:'تساعد السياحة في زيادة:',c:['الدخل القومي','البطالة','الفقر'],a:'الدخل القومي'},{q:'من أهم الحبوب الغذائية في الوطن العربي:',c:['القمح','القطن','قصب السكر'],a:'القمح'},{q:'تستخدم الطاقة المتجددة لتقليل:',c:['التلوث','الإنتاج','الكهرباء'],a:'التلوث'},{q:'البيئة الساحلية تطل على:',c:['البحار والمحيطات','الجبال فقط','الأودية الجافة'],a:'البحار والمحيطات'},{q:'مضيق جبل طارق يربط البحر المتوسط بـ:',c:['المحيط الأطلسي','البحر الأحمر','الخليج العربي'],a:'المحيط الأطلسي'}]]}
 };
 
-function save(){try{localStorage.setItem(STORE,JSON.stringify(userData))}catch(_){}}
+function safeGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(_){}}
+function safeDel(k){try{localStorage.removeItem(k)}catch(_){}}
+function save(){if(userData)safeSet(STORE,JSON.stringify(userData))}
+
 function saveLogin(){
+ const errEl=document.getElementById('loginErr');
+ if(errEl)errEl.innerText='';
  const parentName=(document.getElementById('parentName')?.value||'').trim();
  const childName=(document.getElementById('childName')?.value||'').trim();
  const parentPhone=(document.getElementById('parentPhone')?.value||'').trim();
  const level=document.getElementById('childLevel')?.value||'buds';
- if(!parentName||!childName||!parentPhone){alert('من فضلك اكتب اسم ولي الأمر واسم الطفل ورقم التليفون.');return}
- userData={parentName,childName,parentPhone,level,points:0,hwDay:1,hwDoneDate:'',usedMath:[]};
+ if(!parentName||!childName||!parentPhone){
+  if(errEl)errEl.innerText='من فضلك اكتب اسم ولي الأمر واسم الطفل ورقم التليفون.';
+  return;
+ }
+ userData={parentName,childName,parentPhone,level:levels[level]?level:'buds',points:0,hwDay:1,hwDoneDate:'',usedMath:[]};
  save();
  document.getElementById('loginScreen')?.classList.add('hidden');
  document.getElementById('mainApp')?.classList.remove('hidden');
  initApp();
 }
+
 function initApp(){
- if(!userData)return;
+ if(!userData||!levels[userData.level])return;
  document.getElementById('loginScreen')?.classList.add('hidden');
  document.getElementById('mainApp')?.classList.remove('hidden');
  const sw=document.getElementById('levelSwitcher');
  if(sw)sw.value=userData.level;
- applyLevelVisibility();updateBadge();setupDictation();generateMathQuestion();renderMultiplicationSection();renderNumbersRange(1,100);renderHistory();renderAnimals();setDrawLang('ar');initMemory();setupQuran();renderHomework();checkAmusementLock();updateCertificateUI();
+ const tasks=[applyLevelVisibility,updateBadge,setupDictation,generateMathQuestion,renderMultiplicationSection,renderNumbersRange.bind(null,1,100),renderHistory,renderAnimals,()=>setDrawLang('ar'),initMemory,setupQuran,renderHomework,checkAmusementLock,updateCertificateUI];
+ tasks.forEach(fn=>{try{fn()}catch(e){console.warn('init task:',e)}});
 }
+
 function applyLevelVisibility(){
  const isHistory=['g4','g5','g6'].includes(userData.level);
  document.getElementById('tabBtnHistory')?.classList.toggle('hidden',!isHistory);
  const activeTab=document.querySelector('.tab.active');
- if(!isHistory && activeTab && activeTab.id==='tabBtnHistory')showTab('dictation',document.querySelector('.tab'));
+ if(!isHistory&&activeTab&&activeTab.id==='tabBtnHistory')showTab('dictation',document.querySelector('.tab'));
 }
 function updateBadge(){const el=document.getElementById('userBadge');if(el)el.innerText=`الطفل: ${userData.childName} | ${levels[userData.level].name} | النقاط: ${userData.points||0}`}
 function addPoints(n){userData.points=(userData.points||0)+n;save();updateBadge();updateCertificateUI()}
-function changeLevel(v){userData.level=v;userData.hwDoneDate='';mathStreak=0;historyTestRound=0;save();applyLevelVisibility();setupDictation();generateMathQuestion();renderMultiplicationSection();renderHistory();renderHomework();updateBadge();checkAmusementLock();updateCertificateUI()}
-function resetAccount(){if(confirm('تغيير الحساب؟ سيتم حذف بيانات هذا الحساب من هذا الجهاز.')){try{localStorage.removeItem(STORE)}catch(_){}location.reload()}}
+function changeLevel(v){userData.level=levels[v]?v:'buds';userData.hwDoneDate='';mathStreak=0;historyTestRound=0;save();initApp()}
+function resetAccount(){if(confirm('تغيير الحساب؟ سيتم حذف بيانات هذا الحساب من هذا الجهاز.')){safeDel(STORE);location.reload()}}
 function showTab(id,btn){
  document.querySelectorAll('section[id^="tab-"]').forEach(x=>x.classList.add('hidden'));
  document.getElementById('tab-'+id)?.classList.remove('hidden');
@@ -571,4 +573,7 @@ function renderHomework(){
  box.innerHTML='';level.homework.forEach((q,i)=>{const d=document.createElement('div');d.className='hw-question';const label=document.createElement('label');label.textContent=(i+1)+'. '+q.q;const input=document.createElement('input');input.type='text';input.id='hw_'+i;input.autocomplete='off';input.placeholder='اكتب إجابتك هنا';d.append(label,input);box.appendChild(d)});
  const done=userData.hwDoneDate===today();document.getElementById('hwStatusMsg').innerText=done?'🎉 واجب النهارده متسجل صح والملاهي مفتوحة.':'لسه الواجب مستني إجاباتك.';
 }
-functio
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function submitHomework(){
+ const qs=levels[userData.level].homework;let wrong=[];
+ qs.forEach((q,i)=>{const el=document.getElementById('hw_'+i);const ok=q.a.some(a=>normalize(a)===normalize(el.value));el.style.borderColor=ok?'#25a55b':'#e74c3c';if(!
