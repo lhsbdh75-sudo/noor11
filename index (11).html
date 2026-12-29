@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6b6b">
+<title>براعم</title>
+<style>
+:root{--p:#ff6b6b;--s:#4ecdc4;--a:#ffe66d;--d:#2f3640;--bg:#f7f9fc;--purple:#6c5ce7;--gold:#d4a017}
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--d);text-align:center}
+.hidden{display:none!important}
+header{background:linear-gradient(135deg,var(--p),#ff9a9e);color:white;padding:15px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:1.4rem}
+.user-info{background:#ffffff33;padding:8px 12px;border-radius:20px;font-weight:bold}
+.btn{border:0;padding:10px 16px;border-radius:22px;font-weight:bold;font-size:1rem;cursor:pointer;margin:4px}
+.primary{background:var(--p);color:white}.secondary{background:var(--s);color:white}.purple{background:var(--purple);color:white}.dark{background:var(--d);color:white}.green{background:#25a55b;color:white}.gold{background:var(--gold);color:white}
+.card{background:white;max-width:980px;margin:18px auto;padding:18px;border-radius:18px;box-shadow:0 5px 18px #0000000c}
+input,select,textarea{display:block;width:100%;max-width:520px;margin:9px auto;padding:12px;border:2px solid #dfe6e9;border-radius:12px;font-size:1rem;background:white}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px auto}
+.tab{background:white;border:2px solid var(--s);border-radius:20px;padding:10px 13px;font-weight:bold;cursor:pointer}
+.tab.active{background:var(--s);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.animal{position:relative;background:#fff9db;border:2px solid #ffe066;border-radius:18px;padding:22px 12px 16px;cursor:pointer;transition:transform .15s}
+.animal:hover{transform:translateY(-3px)}
+.letter-badge{position:absolute;top:8px;right:8px;background:var(--purple);color:white;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:1.05rem}
+.animal-icon{font-size:4.4rem;line-height:1.15;margin-bottom:8px;display:block}
+.numbers-toolbar,.mult-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
+.mult-btn{background:white;border:2px solid var(--purple);color:var(--purple);border-radius:14px;padding:10px 14px;font-weight:bold;cursor:pointer;font-size:1rem}
+.mult-btn.active{background:var(--purple);color:white}
+.mult-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;max-width:820px;margin:16px auto}
+.mult-row{background:#f8f9ff;border:2px solid var(--s);border-radius:14px;padding:14px 10px;font-size:1.25rem;font-weight:bold;cursor:pointer;transition:transform .12s,background .15s}
+.mult-row:hover{background:#e8fbf9;transform:translateY(-2px)}
+.numbers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px;margin-top:14px}
+.num-tile{background:#ffffff;border:2px solid var(--s);border-radius:14px;padding:14px 6px;font-size:1.25rem;font-weight:bold;cursor:pointer;user-select:none;transition:transform .12s,background .15s}
+.num-tile:active{transform:scale(.96)}
+.num-tile.glow-on{background:#ffe66d;border-color:#ff6b6b;color:#2f3640;box-shadow:0 0 18px rgba(255,107,107,.85);animation:pulseGlow .65s ease}
+@keyframes pulseGlow{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+canvas{max-width:100%;border:3px dashed var(--s);border-radius:14px;touch-action:none;background:white}
+.hw-question{background:#f1f2f6;padding:12px;border-radius:13px;margin:12px 0;text-align:right}
+.hw-question label{font-weight:bold;display:block}
+.hw-question input{margin:8px 0;background:white}
+.feedback{font-weight:bold;min-height:26px}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:15px auto}
+.mem{background:var(--s);color:white;border-radius:12px;height:70px;display:grid;place-items:center;font-size:2rem;cursor:pointer}
+.mem.flipped{background:#fff9db;color:var(--d);border:2px solid var(--p)}
+.surah{background:#f8f9fa;padding:14px;border-radius:14px;margin:12px 0;border-right:5px solid var(--purple);text-align:right}
+.ayah{font-size:1.35rem;line-height:2.2;text-align:justify}
+#gameArea{position:relative;height:300px;background:linear-gradient(#74b9ff,#dfe6e9);border:3px solid var(--purple);border-radius:16px;overflow:hidden}
+.balloon{position:absolute;font-size:2.4rem;cursor:pointer;user-select:none}
+.notice{background:#fff6d8;border:1px solid #f2d27a;border-radius:12px;padding:12px;margin:12px auto;max-width:780px}
+.math-box,.history-card{background:#f8f9ff;border:2px solid #dfe6e9;border-radius:16px;padding:16px;margin:12px auto;max-width:760px;text-align:right}
+.history-card{border-right:6px solid var(--gold)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.choice-btn{background:white;border:2px solid var(--purple);color:var(--d);border-radius:14px;padding:11px;font-weight:bold;cursor:pointer;transition:.15s}
+.choice-btn:disabled{opacity:.85;cursor:not-allowed}
+.choice-btn.correct{background:#25a55b;color:white;border-color:#25a55b}
+.choice-btn.wrong{background:#e74c3c;color:white;border-color:#e74c3c}
+.progress-wrap{background:#e9ecef;border-radius:20px;height:22px;max-width:520px;margin:12px auto;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,var(--s),#25a55b);height:100%;transition:width .3s}
+.certificate-box{border:8px double var(--gold);background:#fffdf7;border-radius:16px;padding:28px 20px;max-width:760px;margin:16px auto;box-shadow:0 8px 24px #00000014}
+.certificate-box h2{color:var(--gold);font-size:2rem;margin:6px 0}
+.cert-name{font-size:1.8rem;color:var(--purple);font-weight:bold;margin:14px 0}
+.draw-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px auto}
+.draw-stage{position:relative;display:inline-block;width:320px;max-width:100%;height:320px;margin:8px auto}
+.draw-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#guideCanvas{pointer-events:none;border-style:solid;border-color:#dfe6e9;z-index:1}
+#drawCanvas{z-index:2;background:transparent}
+@media print{
+  body *{visibility:hidden}
+  #certPrintArea, #certPrintArea *{visibility:visible}
+  #certPrintArea{position:fixed;inset:0;margin:20px;background:white}
+  .no-print{display:none!important}
+}
+@media(max-width:600px){header{justify-content:center}.card{margin:12px;padding:14px}.ayah{font-size:1.15rem}}
+
+/* Modern 3D Blue Theme & UI Polish */
+body{background:linear-gradient(180deg,#e8f4ff 0%,#f4f8ff 55%,#eef5ff 100%)}
+header{background:linear-gradient(135deg,#0052d4 0%,#1e88e5 55%,#42a5f5 100%);box-shadow:0 8px 22px rgba(0,82,212,.28),inset 0 -3px 0 rgba(0,0,0,.18);border-bottom:1px solid rgba(255,255,255,.25)}
+.brand-3d{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:.3px;text-shadow:0 1px 0 #0b3c91,0 2px 0 #09327a,0 3px 0 #072863,0 6px 14px rgba(0,25,65,.35)}
+.btn{box-shadow:0 4px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,82,212,.14);transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.primary{background:linear-gradient(180deg,#2196f3,#0052d4);color:#fff}
+.secondary{background:linear-gradient(180deg,#26c6da,#00838f);color:#fff}
+.purple{background:linear-gradient(180deg,#5c6bc0,#283593);color:#fff}
+.gold{background:linear-gradient(180deg,#ffd54f,#c79100);color:#1f2937}
+.green{background:linear-gradient(180deg,#2ecc71,#1b8a4b);color:#fff}
+.card{border:1px solid rgba(30,136,229,.14);box-shadow:0 10px 26px rgba(0,82,212,.08)}
+.help-btn{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:linear-gradient(180deg,#64b5f6,#1565c0);color:#fff;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #0b3c91,0 6px 12px rgba(0,0,0,.22);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.help-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0b3c91}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,30,66,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.modal-card{background:linear-gradient(180deg,#ffffff,#f0f7ff);border:2px solid #90caf9;border-radius:22px;max-width:540px;width:100%;padding:24px 20px;box-shadow:0 18px 40px rgba(0,52,148,.28),0 6px 0 #1565c0;text-align:center}
+.stage-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px auto;max-width:780px}
+.stage-card{border-radius:16px;padding:16px;border:2px solid #bbdefb;background:#f4f9ff;box-shadow:0 5px 0 #90caf9}
+.stage-card.unlocked{border-color:#1e88e5;background:linear-gradient(180deg,#e3f2fd,#bbdefb);box-shadow:0 5px 0 #0d47a1}
+.stage-card.locked{opacity:.75}
+
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-weight:900;background:linear-gradient(180deg,#ffffff,#e3f2fd);color:#0052d4;box-shadow:0 3px 0 #0b3c91,0 6px 14px rgba(0,0,0,.18);font-size:1rem}
+.curr-subjects-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto}
+.curr-subj-btn{background:linear-gradient(180deg,#ffffff,#e3f2fd);color:#0052d4;border:2px solid #1e88e5;border-radius:16px;padding:11px 18px;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 #0d47a1;transition:transform .12s ease}
+.curr-subj-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0d47a1}
+.curr-subj-btn.active{background:linear-gradient(180deg,#2196f3,#0052d4);color:#fff;border-color:#0052d4}
+.memo-sheet{background:linear-gradient(180deg,#ffffff,#f9fcff);border:2px solid #90caf9;border-radius:18px;padding:20px;margin-top:14px;text-align:right;box-shadow:0 8px 20px rgba(0,82,212,.08)}
+.memo-topic{border-right:5px solid #1e88e5;background:#f2f7ff;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.memo-topic h3{margin:0 0 8px;color:#0052d4}
+.memo-explain{line-height:1.95;color:#1f2937;margin:0 0 10px}
+.memo-example{background:#ffffff;border:1px dashed #64b5f6;border-radius:12px;padding:12px 14px;margin-top:8px}
+.memo-example b{color:#0d47a1}
+.memo-steps{margin:6px 0 0;padding-right:20px;line-height:1.9;color:#2f3640}
+.memo-answer{margin-top:8px;padding:8px 12px;border-radius:10px;background:#e8f5e9;color:#1b5e20;font-weight:bold}
+
+.memo-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:2px solid #bbdefb}
+.memo-counter{font-weight:bold;color:#0052d4;background:#e3f2fd;padding:6px 14px;border-radius:999px}
+.memo-full-box{background:#ffffff;border:1px solid #90caf9;border-radius:12px;padding:12px 14px;margin-top:10px;line-height:2;color:#1f2937}
+.gift-item{position:absolute;font-size:2.4rem;cursor:pointer;user-select:none;transition:transform .08s ease}
+.gift-item:active{transform:scale(1.18)}
+.gameover-overlay{position:absolute;inset:0;background:rgba(20,10,20,.86);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:20;padding:16px;text-align:center}
+.gameover-overlay h3{margin:0;font-size:1.7rem;color:#ff6b6b}
+
+</style>
+</head>
+<body>
+<script>
+window.addEventListener('error', function(e){
+  var b = document.getElementById('runtimeErrBanner');
+  if(!b){
+    b = document.createElement('div');
+    b.id = 'runtimeErrBanner';
+    b.style.cssText = 'position:fixed;bottom:10px;left:10px;right:10px;z-index:99999;background:#b91c1c;color:#fff;padding:10px 14px;border-radius:10px;font-weight:bold;direction:ltr;text-align:left;font-size:13px;';
+    document.body.appendChild(b);
+  }
+  b.textContent = 'JS Error: ' + (e.message || 'unknown') + (e.lineno ? (' @ line ' + e.lineno) : '');
+});
+</script>
+
+<div id="loginScreen" class="card" style="margin-top:35px">
+<h1 class="brand-3d" style="color:#0052d4">🌟 أهلاً بكم في براعم 🌟</h1>
+<p>تسجيل بيانات ولي الأمر والطالب ورقم التليفون لإرسال الشهادة PDF على واتساب</p>
+<input id="parentName" placeholder="اسم ولي الأمر" autocomplete="name">
+<input id="childName" placeholder="اسم الطالب">
+<input id="parentPhone" type="tel" inputmode="tel" placeholder="رقم التليفون (مثال: 01012345678)">
+<select id="childGender">
+  <option value="male">النوع: ذكر (البطل)</option>
+  <option value="female">النوع: أنثى (البطلة)</option>
+</select>
+<select id="childLevel">
+  <option value="buds">البراعم (2–3 سنوات)</option>
+  <option value="kg1">KG1</option>
+  <option value="kg2">KG2</option>
+  <option value="kg3">KG3</option>
+  <option value="g1">سنة أولى ابتدائي</option>
+  <option value="g2">2 ابتدائي</option>
+  <option value="g3">سنة ثالثة ابتدائي</option>
+  <option value="g4">4 ابتدائي</option>
+  <option value="g5">5 ابتدائي</option>
+  <option value="g6">6 ابتدائي</option>
+</select>
+<button class="btn primary" onclick="saveLogin()">دخول وحفظ البيانات</button>
+</div>
+
+<div id="mainApp" class="hidden">
+<header>
+<h1 id="brandHeaderTitle" class="brand-3d">🌈 براعم</h1><div id="studentHeroBadge" class="hero-badge"></div><div id="userBadge" class="user-info"></div>
+<div>
+<select id="levelSwitcher" style="display:inline-block;width:auto" onchange="changeLevel(this.value)">
+  <option value="buds">البراعم</option>
+  <option value="kg1">KG1</option>
+  <option value="kg2">KG2</option>
+  <option value="kg3">KG3</option>
+  <option value="g1">سنة أولى ابتدائي</option>
+  <option value="g2">2 ابتدائي</option>
+  <option value="g3">سنة ثالثة ابتدائي</option>
+  <option value="g4">4 ابتدائي</option>
+  <option value="g5">5 ابتدائي</option>
+  <option value="g6">6 ابتدائي</option>
+</select>
+<button class="btn green" onclick="openWhatsAppGroup()" title="جروب براعم على واتساب">💬 جروب واتساب</button>
+<button id="helpTopBtn" class="help-btn hidden" onclick="openPointsGuideModal()" title="دليل النقاط">؟</button>
+<button class="btn dark" onclick="logoutAccount()">تسجيل خروج</button>
+</div>
+</header>
+<nav class="nav">
+<button class="tab active" onclick="showTab('curriculum',this)">📘 المنهج</button>
+<button class="tab" onclick="showTab('dictation',this)">✍️ الإملاء</button>
+<button class="tab" onclick="showTab('math',this)">🔢 الرياضة</button>
+<button class="tab" id="tabBtnMult" onclick="showTab('multiplication',this)">✖️ جدول الضرب</button>
+<button class="tab" onclick="showTab('numbers',this)">💡 الأرقام (1–1000)</button>
+<button class="tab" id="tabBtnHistory" onclick="showTab('history',this)">🏛️ التاريخ</button>
+<button class="tab" onclick="showTab('animals',this)">🦁 الحروف والصور (أ–ي)</button>
+<button class="tab" onclick="showTab('draw',this)">🎨 الرسم</button>
+<button class="tab" onclick="showTab('memory',this)">🧠 الذاكرة</button>
+<button class="tab" onclick="showTab('quran',this)">📖 جزء عمّ</button>
+<button class="tab" onclick="showTab('homework',this)">📚 الواجب</button>
+<button class="tab" onclick="showTab('amusement',this)">🎡 الملاهي</button>
+<button class="tab" onclick="showTab('certificate',this)">🎓 الشهادة</button>
+</nav>
+
+<section id="tab-curriculum" class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <h2 style="margin:0">📘 مذكرة المنهج الشاملة</h2>
+  <span id="currHeroTitle" class="hero-badge"></span>
+</div>
+<p id="currLevelLabel"></p>
+<div class="notice">اختر المادة من الأزرار التالية لفتح مذكرتها الكاملة: شرح مبسط، مسائل وأمثلة محلولة، وخطوات الحل بالتفصيل.</div>
+<div id="currSubjectsBar" class="curr-subjects-bar"></div>
+<div id="currMemoSheet" class="memo-sheet"></div>
+<div class="memo-nav">
+  <button id="prevLessonBtn" class="btn dark" onclick="prevCurriculumLesson()">⬅️ الدرس السابق</button>
+  <span id="currLessonCounter" class="memo-counter"></span>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+    <input id="jumpLessonInput" type="number" min="1" max="50" placeholder="رقم الدرس (1–50)" style="display:inline-block;width:155px;margin:0;padding:8px 10px" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpToCurriculumLesson();}">
+    <button class="btn secondary" onclick="jumpToCurriculumLesson()">⚡ اذهب للدرس</button>
+  </div>
+  <button id="nextLessonBtn" class="btn primary" onclick="nextCurriculumLesson()">الدرس التالي ➡️</button>
+</div>
+</section>
+
+<section id="tab-dictation" class="card hidden">
+<h2>✍️ مسابقة الإملاء</h2><p id="dictationLevelLabel"></p>
+<h3 id="dictationPrompt" style="color:var(--purple)">اضغط اسمع الكلمة</h3>
+<button class="btn secondary" onclick="speakDictation()">🔊 اسمع الكلمة</button>
+<input id="dictationInput" placeholder="اكتب الكلمة اللي سمعتها" onkeydown="if(event.key==='Enter'){event.preventDefault();checkDictation();}">
+<button class="btn primary" onclick="checkDictation()">تأكد من الإجابة</button>
+<button class="btn dark" onclick="nextDictation()">كلمة جديدة</button><p id="dictationResult" class="feedback"></p>
+</section>
+
+<section id="tab-math" class="card hidden">
+<h2>🔢 قسم الرياضة والحساب</h2>
+<p id="mathLevelLabel"></p>
+<div id="mathBudsNotice" class="notice hidden">قسم الرياضة والحساب يبدأ من <b>KG1</b> حتى <b>6 ابتدائي</b>. غيّر المستوى من الأعلى لبدء التمارين.</div>
+<div id="mathWorkspace" class="math-box">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <b id="mathStageTitle"></b>
+    <span id="mathStreak">سلسلة الإجابات الصحيحة: 0</span>
+  </div>
+  <h3 id="mathQuestion" style="color:var(--purple);font-size:1.55rem;margin:14px 0"></h3>
+  <input id="mathAnswer" type="text" placeholder="اكتب الناتج هنا" onkeydown="if(event.key==='Enter'){event.preventDefault();checkMath();}">
+  <button class="btn primary" onclick="checkMath()">تحقق من الناتج</button>
+  <button class="btn secondary" onclick="generateMathQuestion()">مسألة جديدة (بدون تكرار)</button>
+  <p id="mathFeedback" class="feedback"></p>
+  <p style="font-size:.9rem;color:#666">عدد المسائل الجديدة التي ظهرت لك: <b id="mathCount">0</b></p>
+</div>
+</section>
+
+<section id="tab-multiplication" class="card hidden">
+<h2>✖️ قسم جدول الضرب (من 1 إلى 12)</h2>
+<p id="multLevelLabel"></p>
+<div id="multBudsNotice" class="notice hidden">قسم جدول الضرب يبدأ من <b>KG1</b> حتى <b>6 ابتدائي</b>. غيّر المستوى من الأعلى لعرض الجداول.</div>
+<div id="multWorkspace">
+  <p>اختر رقم الجدول لعرضه كاملاً من 1 إلى 12، واضغط على أي سطر لسماع نطقه:</p>
+  <div id="multToolbar" class="mult-toolbar"></div>
+  <h3 id="multSelectedTitle" style="color:var(--purple);margin-top:14px"></h3>
+  <div id="multGrid" class="mult-grid"></div>
+</div>
+</section>
+
+<section id="tab-numbers" class="card hidden">
+<h2>💡 قسم الأرقام من 1 إلى 1000</h2>
+<p>دوس على أي رقم هينوّر ويطفي وينطق اسمه بالعربي.</p>
+<div class="numbers-toolbar">
+  <button class="btn secondary" onclick="setNumRange(1,100)">1 – 100</button>
+  <button class="btn purple" onclick="setNumRange(101,300)">101 – 300</button>
+  <button class="btn primary" onclick="setNumRange(301,600)">301 – 600</button>
+  <button class="btn gold" onclick="setNumRange(601,1000)">601 – 1000</button>
+</div>
+<input id="numSearch" type="number" min="1" max="1000" placeholder="ابحث عن رقم من 1 إلى 1000 (مثال: 507)" oninput="jumpToNumber(this.value)">
+<p id="numLastSpoken" class="feedback" style="color:var(--purple)"></p>
+<div id="numbersGrid" class="numbers-grid"></div>
+</section>
+
+<section id="tab-history" class="card hidden">
+<h2>🏛️ قسم التاريخ (اختبار 20 سؤال)</h2>
+<p id="historyLevelLabel"></p>
+<div id="historyLockedNotice" class="notice hidden">قسم التاريخ متاح من <b>4 ابتدائي</b> حتى <b>6 ابتدائي</b> لربطه بالمواد الدراسية في هذه المرحلة.</div>
+<div id="historyQuizMeta" class="notice hidden"></div>
+<div id="historyContent"></div>
+<div id="historyResultBox" class="hidden" style="margin-top:18px">
+  <button class="btn gold" onclick="showHistoryResult()">📊 النتيجة</button>
+  <p id="historyScoreText" class="feedback" style="font-size:1.25rem;margin-top:10px"></p>
+  <button id="historyRetryBtn" class="btn purple hidden" onclick="startAnotherHistoryTest()">🔄 اعمل اختبار تاني (أسئلة مختلفة)</button>
+</div>
+</section>
+
+<section id="tab-animals" class="card hidden">
+<h2>🦁 الحروف والصور (من أ إلى ي)</h2>
+<p>مرتبة من حرف الألف حتى الياء — دوس على أي بطاقة لسماع الحرف والكلمة بالعربي.</p>
+<div class="grid" id="animalsGrid"></div>
+</section>
+
+<section id="tab-draw" class="card hidden">
+<h2>🎨 سبورة الحروف والأرقام</h2><p id="drawGuide"></p>
+<div class="draw-toolbar">
+  <button class="btn secondary" onclick="setDrawMode('ar')">حروف عربي</button>
+  <button class="btn purple" onclick="setDrawMode('en')">English Letters</button>
+  <button class="btn gold" onclick="setDrawMode('num')">أرقام</button>
+  <button class="btn primary" onclick="nextChar()">التالي</button>
+  <button class="btn dark" onclick="clearCanvas()">مسح السبورة</button>
+</div>
+<div class="draw-stage">
+  <canvas id="guideCanvas" width="320" height="320"></canvas>
+  <canvas id="drawCanvas" width="320" height="320"></canvas>
+</div>
+</section>
+
+<section id="tab-memory" class="card hidden"><h2>🧠 لعبة تطابق الذاكرة</h2><button class="btn secondary" onclick="initMemory()">إعادة اللعبة</button><div id="memoryGrid" class="memory"></div></section>
+
+<section id="tab-quran" class="card hidden">
+<h2>📖 جزء عمّ كامل</h2>
+<div class="notice">تلاوة الشيخ محمود خليل الحصري – رواية حفص عن عاصم. يلزم اتصال بالإنترنت لتحميل النص والتلاوة.</div>
+<div style="max-width:600px;margin:auto">
+<select id="surahSelect" onchange="loadSurah(this.value)"></select>
+<div id="quranStatus" class="feedback">جاري تجهيز سور جزء عمّ...</div>
+<audio id="quranAudio" controls style="width:100%;margin:12px auto"></audio>
+</div>
+<div id="quranContainer"></div>
+</section>
+
+<section id="tab-homework" class="card hidden">
+<h2>📚 واجب اليوم</h2><p id="hwLevel"></p>
+<div class="notice" id="hwInstruction"></div>
+<div id="homeworkQuestions"></div>
+<button class="btn primary" onclick="submitHomework()">✅ تأكيد الواجب</button>
+<p id="hwStatusMsg" class="feedback"></p>
+</section>
+
+<section id="tab-amusement" class="card hidden">
+<h2>🎡 الملاهي والألعاب</h2>
+<div id="amusementLocked" class="notice hidden"><h3>🔒 الملاهي مقفولة</h3><p>يا بطل، خلّص واجب اليوم الأول عشان نفتح اللعب!</p><button class="btn primary" onclick="showTab('homework',document.querySelector('.tab[onclick*="homework"]'))">روح للواجب</button></div>
+<div id="amusementUnlocked" class="hidden">
+  <p>اجمع الهدايا السريعة! الهدايا المجمعة: <b id="gameScore">0</b> | السرعة: <b id="gameSpeedLabel">1.0x</b></p>
+  <div class="notice" style="margin:8px auto">كل <b>5 هدايا</b> = <b>+5 نقاط</b> وتزيد السرعة أكثر. احذر من القنابل 💣 وأي شيء غير الهدايا!</div>
+  <button class="btn purple" onclick="startBalloonGame()">ابدأ اللعب</button>
+  <div id="gameArea"></div>
+</div>
+</section>
+
+<section id="tab-certificate" class="card hidden">
+<h2>🎓 مراحل الشهادات</h2>
+<div class="notice">
+  <p id="certProgressText"></p>
+  <div class="progress-wrap"><div id="certProgressBar" class="progress-bar" style="width:0%"></div></div>
+</div>
+<div id="certStagesGrid" class="stage-cards"></div>
+<div id="certClaimActions" style="margin:12px auto"></div>
+<div id="certUnlocked" class="hidden">
+  <div id="certPrintArea" class="certificate-box">
+    <div id="certBadgeIcon" style="font-size:3rem">🏆🎓🌟</div>
+    <h2 id="certStageTitle">شهادة تقدير وتفوق</h2>
+    <p>تشهد إدارة <b class="brand-name-slot">براعم</b> بأن الطالب / الطالبة:</p>
+    <div class="cert-name" id="certChildName"></div>
+    <p>قد حصل على تقدير: <b id="certRankLabel" style="color:#0052d4"></b></p>
+    <p>ووصل إلى <b id="certPoints"></b> نقطة في المستوى: <b style="color:var(--s)" id="certLevel"></b></p>
+    <p style="margin-top:18px;color:#666">تاريخ الإصدار: <span id="certDate"></span></p>
+  </div>
+  <button class="btn gold no-print" onclick="downloadCertificatePDF()">📄 تحميل الشهادة PDF</button>
+  <button class="btn green no-print" onclick="claimSelectedCertificateWA()">📲 استلام وإرسال الشهادة PDF على واتساب</button>
+</div>
+</section>
+
+<!-- Welcome 100 Points Modal -->
+<div id="welcomeModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div style="font-size:3rem">🎉🏆</div>
+    <h2 style="color:#0052d4;margin:8px 0">مبروك بقيت من أبطال براعم وهديتك 100 نقطة</h2>
+    <p style="color:#374151;line-height:1.7">تمت إضافة <b>100 نقطة تحفيز</b> إلى رصيدك فور التسجيل.</p>
+    <button class="btn primary" onclick="closeWelcomeAndShowGuide()">متابعة</button>
+  </div>
+</div>
+
+<!-- Points Guide Modal -->
+<div id="guideModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div style="font-size:2.4rem">💡📘</div>
+    <h2 style="color:#0052d4;margin:8px 0">إزاي النقاط بتتجمع وإيه الاستفادة منها؟</h2>
+    <div style="text-align:right;line-height:1.9;color:#1f2937;margin:12px 0">
+      <p>• <b>تجميع النقاط:</b> من الإملاء (+10)، الرياضة (+15 فأكثر)، الذاكرة (+5)، الواجب اليومي (+25)، والملاهي (+20 لكل 10 بالونات)، والتاريخ.</p>
+      <p>• <b>الاستفادة:</b> فتح شهادات المراحل وإرسالها PDF على واتساب لولي الأمر:<br>
+         - <b>1,000 نقطة:</b> شهادة تشجيع<br>
+         - <b>5,000 نقطة:</b> شهادة تفوق<br>
+         - <b>10,000 نقطة:</b> أفضل طالب على مستوى براعم</p>
+    </div>
+    <button class="btn secondary" onclick="dismissPointsGuide()">فهمت وإغلاق</button>
+  </div>
+</div>
+</div>
+
+<script>
+const BRAND_NAME='براعم'; // <-- غيّر اسم الموقع/الحضانة من هنا في أي وقت
+const WHATSAPP_GROUP_LINK='https://chat.whatsapp.com/REPLACE_WITH_YOUR_GROUP_LINK'; // <-- ضع أو غيّر لينك جروب الحضانة على واتساب من هنا
+const STORE='noor_user_v6';
+const CERT_STAGES=[
+  {points:1000,title:'شهادة تشجيع',rank:'شهادة تشجيع',badge:'🌟'},
+  {points:5000,title:'شهادة تفوق',rank:'شهادة تفوق',badge:'🏅'},
+  {points:10000,title:'أفضل طالب على مستوى براعم',rank:'أفضل طالب على مستوى براعم',badge:'👑'}
+];
+const CERT_TARGET=10000;
+let userData=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('noor_user_v5')||localStorage.getItem('noor_user_v4')||localStorage.getItem('noor_user_v3')||localStorage.getItem('noor_user_v2')||localStorage.getItem('noor_user')||'null');
+if(userData){
+ userData.level=({'2-3':'buds','kg1':'kg1','kg2':'kg2','kg3':'kg3'}[userData.level]||userData.level||'buds');
+ userData.points=userData.points||0;
+ userData.hwDay=userData.hwDay||1;
+ userData.hwDoneDate=userData.hwDoneDate||'';
+ userData.usedMath=userData.usedMath||[];
+ localStorage.setItem(STORE,JSON.stringify(userData));
+}
+let currentWord='',dictIndex=0,memFlipped=[],gameTimer=null,score=0,mathStreak=0,currentMath=null,mathOpTurn=0;
+let historyTestRound=0,historyAnsweredCount=0,historyCorrectCount=0,historyResultAwarded=false;
+let currentMultTable=1;
+
+const levels={
+ buds:{name:'البراعم (2–3 سنوات)',dict:['أب','أم','قطة','باب','ماما','بابا'],homework:[
+  {q:'اكتب كلمة: أم',a:['أم']},{q:'اكتب حرف: ب',a:['ب']},{q:'اكتب كلمة: باب',a:['باب']},
+  {q:'اكتب كلمة: ماما',a:['ماما']},{q:'اكتب كلمة: بابا',a:['بابا']},{q:'اكتب حرف: أ',a:['أ','ا']},{q:'اكتب كلمة: قطة',a:['قطة']}
+ ]},
+ kg1:{name:'KG1',dict:['أسد','أرنب','باب','قمر','شمس','سمكة'],homework:[
+  {q:'اكتب الحروف: أ ب ت',a:['أ ب ت','أبت','أ، ب، ت']},{q:'اكتب الرقم: 5',a:['5','٥']},{q:'اكتب كلمة: قمر',a:['قمر']},
+  {q:'اكتب كلمة: أسد',a:['أسد']},{q:'اكتب كلمة: شمس',a:['شمس']},{q:'اكتب الرقم: 3',a:['3','٣']},{q:'اكتب كلمة: سمكة',a:['سمكة']}
+ ]},
+ kg2:{name:'KG2',dict:['مدرسة','تفاحة','فراشة','حديقة','عصفور','مكتبة'],homework:[
+  {q:'اكتب الحروف: أ ب ت ث ج',a:['أ ب ت ث ج','أبتثج']},{q:'اكتب الأرقام من 1 إلى 5',a:['1 2 3 4 5','١ ٢ ٣ ٤ ٥','12345','١٢٣٤٥']},{q:'اكتب كلمة: فراشة',a:['فراشة']},
+  {q:'اكتب كلمة: مدرسة',a:['مدرسة']},{q:'اكتب كلمة: تفاحة',a:['تفاحة']},{q:'اكتب ناتج 2 + 3',a:['5','٥']},{q:'اكتب كلمة: حديقة',a:['حديقة']}
+ ]},
+ kg3:{name:'KG3',dict:['المعلمة','الحضانة','القراءة','الكتابة','النجاح','الطبيعة'],homework:[
+  {q:'اكتب جملة: أنا أحب مدرستي',a:['أنا أحب مدرستي']},{q:'اكتب الأرقام من 1 إلى 10',a:['1 2 3 4 5 6 7 8 9 10','١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠']},{q:'اكتب كلمة: التعاون',a:['التعاون']},
+  {q:'اكتب كلمة: القراءة',a:['القراءة']},{q:'اكتب كلمة: الكتابة',a:['الكتابة']},{q:'اكتب ناتج 3 × 4',a:['12','١٢']},{q:'اكتب كلمة: النجاح',a:['النجاح']}
+ ]},
+ g1:{name:'سنة أولى ابتدائي',dict:['المدرسة','الكتاب','العصفور','الحديقة','الصباح','المجتهد'],homework:[
+  {q:'اكتب جملة: القراءة نور العقل',a:['القراءة نور العقل']},{q:'اكتب ناتج 14 + 9',a:['23','٢٣']},{q:'اكتب كلمة: المجتهد',a:['المجتهد']},
+  {q:'اكتب كلمة: المدرسة',a:['المدرسة']},{q:'اكتب كلمة: الكتاب',a:['الكتاب']},{q:'اكتب ناتج 18 - 6',a:['12','١٢']},{q:'اكتب كلمة: الصباح',a:['الصباح']}
+ ]},
+ g2:{name:'2 ابتدائي',dict:['الاستقلال','المكتبة','الفضاء','التعاون','النظافة','الابتكار'],homework:[
+  {q:'اكتب جملة: النظافة من الإيمان',a:['النظافة من الإيمان']},{q:'اكتب ناتج 6 × 7',a:['42','٤٢']},{q:'اكتب كلمة: الابتكار',a:['الابتكار']},
+  {q:'اكتب كلمة: المكتبة',a:['المكتبة']},{q:'اكتب كلمة: الفضاء',a:['الفضاء']},{q:'اكتب ناتج 56 ÷ 7',a:['8','٨']},{q:'اكتب كلمة: التعاون',a:['التعاون']}
+ ]},
+ g3:{name:'سنة ثالثة ابتدائي',dict:['الحضارة','الاقتصاد','البيئة','الاستكشاف','الرياضيات','المستقبل'],homework:[
+  {q:'اكتب جملة: التعاون أساس النجاح',a:['التعاون أساس النجاح']},{q:'اكتب ناتج 144 ÷ 12',a:['12','١٢']},{q:'اكتب كلمة: الاستكشاف',a:['الاستكشاف']},
+  {q:'اكتب كلمة: الحضارة',a:['الحضارة']},{q:'اكتب كلمة: الاقتصاد',a:['الاقتصاد']},{q:'اكتب ناتج 15 × 4',a:['60','٦٠']},{q:'اكتب كلمة: المستقبل',a:['المستقبل']}
+ ]},
+ g4:{name:'4 ابتدائي',dict:['الجغرافيا','الآثار','الجمهورية','الموارد','التنمية','الوثائق'],homework:[
+  {q:'اكتب اسم نهر مصر الخالد',a:['النيل','نهر النيل']},{q:'اكتب ناتج 25 × 16',a:['400','٤٠٠']},{q:'اكتب كلمة: الحضارة',a:['الحضارة']},
+  {q:'اكتب عاصمة مصر',a:['القاهرة']},{q:'اكتب ناتج 70,000 + 4,000',a:['74000','٧٤٠٠٠']},{q:'اكتب كلمة: الجغرافيا',a:['الجغرافيا']},{q:'اكتب كلمة: التنمية',a:['التنمية']}
+ ]},
+ g5:{name:'5 ابتدائي',dict:['الإمبراطورية','الزراعة','التجارة','المخطوطات','المواطنة','السيادة'],homework:[
+  {q:'اكتب ناتج 3/4 + 1/4',a:['1','١']},{q:'اكتب كلمة: المواطنة',a:['المواطنة']},{q:'اكتب كلمة: المخطوطات',a:['المخطوطات']},
+  {q:'اكتب ناتج 3.75 + 1.25',a:['5','٥','5.00']},{q:'اكتب اسم البحيرة جنوب السد العالي',a:['ناصر','بحيرة ناصر']},{q:'اكتب كلمة: التجارة',a:['التجارة']},{q:'اكتب كلمة: السيادة',a:['السيادة']}
+ ]},
+ g6:{name:'6 ابتدائي',dict:['الدستور','النهضة','الاستراتيجية','الأرشيف','السياسات','التحليل'],homework:[
+  {q:'اكتب 50% من 200',a:['100','١٠٠']},{q:'اكتب كلمة: الدستور',a:['الدستور']},{q:'اكتب كلمة: الاستراتيجية',a:['الاستراتيجية']},
+  {q:'اكتب أكبر دولة عربية مساحة',a:['الجزائر']},{q:'اكتب المضيق بين الخليج وعمان',a:['هرمز','مضيق هرمز']},{q:'اكتب كلمة: النهضة',a:['النهضة']},{q:'اكتب كلمة: التحليل',a:['التحليل']}
+ ]}
+};
+
+const historyBank={
+ g4:{
+  subject:'الدراسات الاجتماعية – الصف الرابع الابتدائي',
+  tests:[
+   [
+    {q:'ما العامل الرئيسي لاستقرار المصري القديم؟',c:['نهر النيل','الصحراء','الجبال'],a:'نهر النيل'},
+    {q:'على أي مادة كتب المصري القديم؟',c:['ورق البردي','الحديد','الزجاج'],a:'ورق البردي'},
+    {q:'ما اسم الكتابة المصرية القديمة؟',c:['الهيروغليفية','اللاتينية','الإنجليزية'],a:'الهيروغليفية'},
+    {q:'كم عدد جهات البوصلة الأصلية؟',c:['4 جهات','2 جهتين','6 جهات'],a:'4 جهات'},
+    {q:'أين تقع مصر بالنسبة لقارة إفريقيا؟',c:['الشمال الشرقي','الجنوب الغربي','الوسط'],a:'الشمال الشرقي'},
+    {q:'البحر الذي يحد مصر من الشمال هو:',c:['البحر المتوسط','البحر الأحمر','البحر الميت'],a:'البحر المتوسط'},
+    {q:'البحر الذي يحد مصر من الشرق هو:',c:['البحر الأحمر','البحر المتوسط','المحيط الأطلسي'],a:'البحر الأحمر'},
+    {q:'عاصمة جمهورية مصر العربية هي:',c:['القاهرة','أسوان','الإسكندرية'],a:'القاهرة'},
+    {q:'تُستخدم الخريطة لمعرفة:',c:['المواقع والأماكن','درجة الحرارة فقط','أسماء الكتب'],a:'المواقع والأماكن'},
+    {q:'يربط نهر النيل بين جنوب مصر و:',c:['شمالها','غربها','شرقها'],a:'شمالها'},
+    {q:'بنى المصري القديم المعابد لتسجيل:',c:['أخباره وانتصاراته','الألعاب فقط','الطعام'],a:'أخباره وانتصاراته'},
+    {q:'من المصادر الأولية للتاريخ:',c:['الآثار والنقوش','المقالات الحديثة','القصص الخيالية'],a:'الآثار والنقوش'},
+    {q:'الرمز الذي يوضح معاني الألوان في الخريطة هو:',c:['مفتاح الخريطة','عنوان الخريطة','شبكة الإحداثيات'],a:'مفتاح الخريطة'},
+    {q:'الأرض المرتفعة ولها قمة تسمى:',c:['الجبل','الوادي','السهل'],a:'الجبل'},
+    {q:'مساحة واسعة من الماء العذب:',c:['البحيرة العذبة','الصحراء','الهضبة'],a:'البحيرة العذبة'},
+    {q:'يصب نهر النيل في:',c:['البحر المتوسط','البحر الأحمر','المحيط الهندي'],a:'البحر المتوسط'},
+    {q:'قناة مائية تربط البحر الأحمر بالمتوسط:',c:['قناة السويس','بحيرة ناصر','نهر النيل'],a:'قناة السويس'},
+    {q:'اللون الأزرق على الخريطة يدل على:',c:['المسطحات المائية','الصحراء','الجبال'],a:'المسطحات المائية'},
+    {q:'من أشهر ملوك توحيد القطرين:',c:['الملك مينا','أحمس','رمسيس الثاني'],a:'الملك مينا'},
+    {q:'ساعد نهر النيل على قيام:',c:['الزراعة','التزلج على الجليد','بناء الجبال'],a:'الزراعة'}
+   ],
+   [
+    {q:'متى احتفل المصري القديم ببناء أول وحدة تاريخية؟',c:['عصر ما قبل الأسرات','العصر الحديث','القرن العشرين'],a:'عصر ما قبل الأسرات'},
+    {q:'أي مما يلي يُعد مصدراً ثانوياً؟',c:['الموسوعات والكتب الحديثة','النقوش الأثرية','البرديات القديمة'],a:'الموسوعات والكتب الحديثة'},
+    {q:'مقياس الرسم يوضح النسبة بين المسافة على الخريطة و:',c:['المسافة على الطبيعة','وزن الخريطة','لون الورق'],a:'المسافة على الطبيعة'},
+    {q:'وردة البوصلة تساعد في تحديد:',c:['الاتجاهات','الألوان','الطقس'],a:'الاتجاهات'},
+    {q:'تقع الصحراء الغربية في مصر إلى:',c:['غرب نهر النيل','شرق البحر الأحمر','شمال المتوسط'],a:'غرب نهر النيل'},
+    {q:'يقع دلتا النيل في:',c:['شمال مصر','جنوب مصر','وسط سيناء'],a:'شمال مصر'},
+    {q:'المناخ هو وصف حالة الجو لفترة:',c:['طويلة','يوم واحد','ساعة واحدة'],a:'طويلة'},
+    {q:'الطقس هو وصف حالة الجو لفترة:',c:['قصيرة','عشر سنوات','قرن كامل'],a:'قصيرة'},
+    {q:'تُستخدم الدوارة لقياس:',c:['اتجاه الرياح','كمية المطر','الحرارة'],a:'اتجاه الرياح'},
+    {q:'الترمومتر يُستخدم لقياس:',c:['درجة الحرارة','سرعة الرياح','الضغط'],a:'درجة الحرارة'},
+    {q:'من الموارد الطبيعية المتجددة:',c:['الشمس والرياح','الفحم','البترول'],a:'الشمس والرياح'},
+    {q:'البيئة الصحراوية في مصر يغلب عليها اللون:',c:['الأصفر','الأزرق','الأخضر'],a:'الأصفر'},
+    {q:'الأرض المنخفضة بين جبلين تسمى:',c:['الوادي','الهضبة','الجزيرة'],a:'الوادي'},
+    {q:'الجزيرة هي أرض يحيط بها الماء من:',c:['جميع الجهات','جهة واحدة','جهتين'],a:'جميع الجهات'},
+    {q:'شبه الجزيرة يحيط بها الماء من:',c:['ثلاث جهات','جهة واحدة','أربع جهات'],a:'ثلاث جهات'},
+    {q:'من أشهر المناطق الأثرية بالجيزة:',c:['الأهرامات وأبو الهول','قلعة قايتباي','السد العالي'],a:'الأهرامات وأبو الهول'},
+    {q:'اللون البني على الخريطة يشير إلى:',c:['المرتفعات والجبال','البحار','الأنهار'],a:'المرتفعات والجبال'},
+    {q:'يُعد الذهب والحديد من الموارد:',c:['المعدنية','المائية','النباتية'],a:'المعدنية'},
+    {q:'ساعد موقع مصر الجغرافي على تنشيط:',c:['التجارة','الجليد','البراكين'],a:'التجارة'},
+    {q:'الجهة المقابلة للشرق هي:',c:['الغرب','الشمال','الجنوب'],a:'الغرب'}
+   ]
+  ]
+ },
+ g5:{
+  subject:'الدراسات الاجتماعية – الصف الخامس الابتدائي',
+  tests:[
+   [
+    {q:'من أين يأتي الجزء الأكبر من المياه العذبة في مصر؟',c:['نهر النيل','البحر الأحمر','البحر المتوسط'],a:'نهر النيل'},
+    {q:'البحيرة الصناعية جنوب السد العالي هي:',c:['بحيرة ناصر','بحيرة قارون','بحيرة مريوط'],a:'بحيرة ناصر'},
+    {q:'الموارد التي يمنحها الله للإنسان دون جهد:',c:['الموارد الطبيعية','الموارد البشرية','المصانع'],a:'الموارد الطبيعية'},
+    {q:'النشاط الذي يعتمد على زراعة المحاصيل:',c:['الزراعة','التعدين','السياحة'],a:'الزراعة'},
+    {q:'يُستخرج الحديد في مصر من:',c:['الواحات البحرية','بحيرة ناصر','الدلتا'],a:'الواحات البحرية'},
+    {q:'من مصادر الطاقة غير المتجددة:',c:['البترول والفحم','الشمس','الرياح'],a:'البترول والفحم'},
+    {q:'الأماكن التي تحفظ القطع التاريخية تسمى:',c:['المتاحف','الموانئ','المصانع'],a:'المتاحف'},
+    {q:'استُخدم نهر النيل قديماً في:',c:['الري والنقل والتجارة','الطقس فقط','بناء الجبال'],a:'الري والنقل والتجارة'},
+    {q:'يعتمد الصيد في البحر الأحمر على المياه:',c:['المالحة','العذبة','الجوفية'],a:'المالحة'},
+    {q:'السد العالي يحمي مصر من خطر:',c:['الفيضان والجفاف','الزلازل','الأعاصير'],a:'الفيضان والجفاف'},
+    {q:'من أهم المحاصيل الزراعية الصيفية في مصر:',c:['الأرز والقطن','القمح','الفول'],a:'الأرز والقطن'},
+    {q:'التجارة بين المحافظات داخل الدولة تسمى:',c:['تجارة داخلية','تجارة خارجية','سياحة'],a:'تجارة داخلية'},
+    {q:'التجارة بين مصر والدول الأخرى تسمى:',c:['تجارة خارجية','تجارة داخلية','زراعة'],a:'تجارة خارجية'},
+    {q:'يُستخرج الفوسفات من منطقة:',c:['أبو طرطور','سيوة','العريش'],a:'أبو طرطور'},
+    {q:'السياحة التي تهتم بزيارة الآثار تسمى:',c:['سياحة ثقافية','سياحة علاجية','سياحة رياضية'],a:'سياحة ثقافية'},
+    {q:'توليد الكهرباء من حركة المياه يسمى طاقة:',c:['كهرومائية','شمسية','فحمية'],a:'كهرومائية'},
+    {q:'محطة بنبان في أسوان لإنتاج الطاقة:',c:['الشمسية','الفحمية','النووية'],a:'الشمسية'},
+    {q:'المياه الجوفية توجد في باطن:',c:['الأرض','السحاب','البحر فقط'],a:'الأرض'},
+    {q:'وحدة قياس خطوط الطول ودوائر العرض هي:',c:['الدرجة','المتر','الكيلوجرام'],a:'الدرجة'},
+    {q:'خط الطول الرئيسي هو خط:',c:['جرينتش','الاستواء','السرطان'],a:'جرينتش'}
+   ],
+   [
+    {q:'دائرة العرض الرئيسية هي:',c:['دائرة الاستواء','خط جرينتش','مدار الجدي'],a:'دائرة الاستواء'},
+    {q:'تساعد خطوط الطول في تحديد:',c:['الوقت وفروق التوقيت','الأمطار فقط','الجبال'],a:'الوقت وفروق التوقيت'},
+    {q:'تساعد دوائر العرض في تحديد:',c:['الأقاليم المناخية','سرعة السفن','الأسعار'],a:'الأقاليم المناخية'},
+    {q:'انتصر الملك تحتمس الثالث في معركة:',c:['مجدو','قادش','حطين'],a:'مجدو'},
+    {q:'أول معاهدة سلام في التاريخ وقعها الملك:',c:['رمسيس الثاني','مينا','خوفو'],a:'رمسيس الثاني'},
+    {q:'بنت الملكة حتشبسوت معبدها في:',c:['الدير البحري بالأقصر','الإسكندرية','العريش'],a:'الدير البحري بالأقصر'},
+    {q:'أرسلت حتشبسوت بعثة تجارية إلى بلاد:',c:['بونت','الصين','اليونان'],a:'بونت'},
+    {q:'تحرير مصر من الهكسوس كان بقيادة:',c:['أحمس','توت عنخ آمون','خفرع'],a:'أحمس'},
+    {q:'الذهب يُستخدم في صناعة:',c:['الحلي والزينة','الإسمنت','الطوب'],a:'الحلي والزينة'},
+    {q:'المنجنيز يدخل في صناعة:',c:['الصلب','الأقمشة','الخبز'],a:'الصلب'},
+    {q:'من المحاصيل الشتوية المهمة:',c:['القمح','الأرز','قصب السكر'],a:'القمح'},
+    {q:'الاعتماد على الآلات الحديثة في المصانع يرفع:',c:['الإنتاج والجودة','التلوث دائماً','الكسل'],a:'الإنتاج والجودة'},
+    {q:'ميناء الإسكندرية يقع على:',c:['البحر المتوسط','البحر الأحمر','بحيرة ناصر'],a:'البحر المتوسط'},
+    {q:'الري بالتنقيط يساعد في:',c:['توفير المياه','إهدار المياه','زيادة الجفاف'],a:'توفير المياه'},
+    {q:'المحميات الطبيعية تهدف لحماية:',c:['النباتات والحيوانات النادرة','المباني فقط','الطرق'],a:'النباتات والحيوانات النادرة'},
+    {q:'العملة الرسمية لمصر هي:',c:['الجنيه المصري','الريال','اليورو'],a:'الجنيه المصري'},
+    {q:'تسمى التجارة القائمة على تبادل سلعة بسلعة:',c:['المقايضة','التصدير','الاستيراد'],a:'المقايضة'},
+    {q:'بيع السلع لدول أخرى يسمى:',c:['التصدير','الاستيراد','المقايضة'],a:'التصدير'},
+    {q:'شراء السلع من دول أخرى يسمى:',c:['الاستيراد','التصدير','التصنيع'],a:'الاستيراد'},
+    {q:'الاهتمام بالتعليم الفني يدعم:',c:['الصناعة والاقتصاد','الهجرة فقط','التوقف'],a:'الصناعة والاقتصاد'}
+   ]
+  ]
+ },
+ g6:{
+  subject:'الدراسات الاجتماعية – الصف السادس الابتدائي',
+  tests:[
+   [
+    {q:'الركيزة الأساسية لأي نهضة حديثة هي:',c:['العلم والتعليم','إهمال الموارد','العزلة'],a:'العلم والتعليم'},
+    {q:'لماذا نعتمد على الوثائق التاريخية؟',c:['للتأكد من صحة الأحداث','للتسلية فقط','لتغيير الحقائق'],a:'للتأكد من صحة الأحداث'},
+    {q:'يمتد الوطن العربي بين قارتي:',c:['آسيا وإفريقيا','أوروبا وأستراليا','أمريكا وآسيا'],a:'آسيا وإفريقيا'},
+    {q:'أكبر دولة عربية من حيث المساحة:',c:['الجزائر','مصر','لبنان'],a:'الجزائر'},
+    {q:'أصغر دولة عربية من حيث المساحة:',c:['البحرين','السعودية','السودان'],a:'البحرين'},
+    {q:'المضيق الذي يربط الخليج العربي بخليج عمان:',c:['مضيق هرمز','باب المندب','جبل طارق'],a:'مضيق هرمز'},
+    {q:'المضيق الذي يربط البحر الأحمر بخليج عدن:',c:['باب المندب','هرمز','السويس'],a:'باب المندب'},
+    {q:'القارة التي يقع بها معظم سكان الوطن العربي:',c:['إفريقيا','آسيا','أوروبا'],a:'إفريقيا'},
+    {q:'تُعد الزراعة في الوطن العربي مهمة لتوفير:',c:['الغذاء وفرص العمل','التصحر','الحروب'],a:'الغذاء وفرص العمل'},
+    {q:'أكثر الحيوانات انتشاراً في المراعي العربية:',c:['الأغنام والماعز','البطريق','الدب القطبي'],a:'الأغنام والماعز'},
+    {q:'يقع المسجد الأقصى في دولة:',c:['فلسطين','تونس','اليمن'],a:'فلسطين'},
+    {q:'تأسست جامعة الدول العربية في مدينة:',c:['القاهرة','الرياض','الرباط'],a:'القاهرة'},
+    {q:'من الأهمية الاستراتيجية للوطن العربي تحكمه في:',c:['ممرات مائية مهمة','القطب الشمالي','الأمازون'],a:'ممرات مائية مهمة'},
+    {q:'المناخ السائد في معظم الوطن العربي هو:',c:['الصحراوي الحار','القطبي','الجليدي'],a:'الصحراوي الحار'},
+    {q:'من العوامل الطبيعية لقيام الصناعة:',c:['المواد الخام ومصادر الطاقة','الأمية','العزلة'],a:'المواد الخام ومصادر الطاقة'},
+    {q:'تساعد السياحة في زيادة:',c:['الدخل القومي','البطالة','الفقر'],a:'الدخل القومي'},
+    {q:'من أهم الحبوب الغذائية في الوطن العربي:',c:['القمح','القطن','قصب السكر'],a:'القمح'},
+    {q:'تستخدم الطاقة المتجددة لتقليل:',c:['التلوث','الإنتاج','الكهرباء'],a:'التلوث'},
+    {q:'البيئة الساحلية تطل على:',c:['البحار والمحيطات','الجبال فقط','الأودية الجافة'],a:'البحار والمحيطات'},
+    {q:'مضيق جبل طارق يربط البحر المتوسط بـ:',c:['المحيط الأطلسي','البحر الأحمر','الخليج العربي'],a:'المحيط الأطلسي'}
+   ],
+   [
+    {q:'تم فتح مكة في العام الهجري:',c:['8 هـ','2 هـ','15 هـ'],a:'8 هـ'},
+    {q:'غزوة بدر كانت في العام الهجري:',c:['2 هـ','6 هـ','9 هـ'],a:'2 هـ'},
+    {q:'المدينة التي هاجر إليها المسلمون الأوائل هي:',c:['المدينة المنورة','بغداد','دمشق'],a:'المدينة المنورة'},
+    {q:'أول الخلفاء الراشدين هو:',c:['أبو بكر الصديق','عمر بن الخطاب','علي بن أبي طالب'],a:'أبو بكر الصديق'},
+    {q:'الخليفة الذي وضع التقويم الهجري:',c:['عمر بن الخطاب','عثمان بن عفان','أبو بكر الصديق'],a:'عمر بن الخطاب'},
+    {q:'تم جمع القرآن في مصحف واحد في عهد:',c:['عثمان بن عفان','معاوية','أبو جعفر'],a:'عثمان بن عفان'},
+    {q:'الحوار والشورى من مبادئ:',c:['الديمقراطية والمشاركة','العزلة','الاستبداد'],a:'الديمقراطية والمشاركة'},
+    {q:'من أهم مراكز العلم قديماً في العالم الإسلامي:',c:['بيت الحكمة ببغداد','جزيرة كريت','سواحل الشمال'],a:'بيت الحكمة ببغداد'},
+    {q:'تعمل الدول العربية على تعزيز التكامل في:',c:['التجارة والاقتصاد','الانغلاق','العزلة'],a:'التجارة والاقتصاد'},
+    {q:'المبادرة التي تهدف لتقليل الغازات الضارة تسمى:',c:['الاقتصاد الأخضر','التصحر','التجريف'],a:'الاقتصاد الأخضر'},
+    {q:'أي مما يلي يُعد من مصادر الطاقة النظيفة؟',c:['طاقة الرياح','الفحم','المازوت'],a:'طاقة الرياح'},
+    {q:'البحر العربي يقع جنوب:',c:['شبه الجزيرة العربية','تونس','ليبيا'],a:'شبه الجزيرة العربية'},
+    {q:'نهر دجلة والفرات يوجدان في دولة:',c:['العراق','مصر','المغرب'],a:'العراق'},
+    {q:'السودان ومصر يرتبطان تاريخياً بـ:',c:['نهر النيل','الخليج العربي','الأطلسي'],a:'نهر النيل'},
+    {q:'أول عاصمة لمصر بعد الفتح الإسلامي:',c:['الفسطاط','الإسكندرية','طنطا'],a:'الفسطاط'},
+    {q:'تُعد مدينة القدس ذات مكانة دينية عند:',c:['المسلمين والمسيحيين','فئة واحدة فقط','لا أحد'],a:'المسلمين والمسيحيين'},
+    {q:'صلاح الدين الأيوبي انتصر في معركة:',c:['حطين','بدر','أحد'],a:'حطين'},
+    {q:'القائد الذي أنقذ العالم الإسلامي من المغول في عين جالوت:',c:['سيف الدين قطز','خالد بن الوليد','عمرو بن العاص'],a:'سيف الدين قطز'},
+    {q:'بناء القلاع والحصون قديماً كان بغرض:',c:['الحماية والدفاع','الزراعة','السباحة'],a:'الحماية والدفاع'},
+    {q:'القراءة التحليلية للمصادر التاريخية تساعد على:',c:['كشف الحقيقة','الخطأ المتعمد','التكرار'],a:'كشف الحقيقة'}
+   ]
+  ]
+ }
+};
+
+function save(){localStorage.setItem(STORE,JSON.stringify(userData))}
+
+const CURRICULUM_MEMO={
+ buds:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'الحروف الأولى والنطق السليم',explain:'نبدأ بحروف سهلة قريبة من لسان الطفل مثل (أ، ب، م، ل) مع ربط كل حرف بصورة واضحة.',example:'مثال: كلمة (باب) و(ماما)',steps:['انطق الحرف بصوت واضح وممدود قليلاً.','اربط الحرف بالصورة (ب ← بطة).','كرر الكلمة مرتين مع الإشارة إليها.'],answer:'النتيجة: نطق صحيح للكلمة وحفظ شكل الحرف.'},
+    {title:'الآداب اليومية في الكلام',explain:'تعود الطفل على الكلمات الطيبة عند الطلب أو الشكر أو الدخول.',example:'مثال: عند أخذ لعبة نقول (شكراً) وعند الدخول نقول (السلام عليكم).',steps:['اسمع الجملة من المعلم أو ولي الأمر.','قلد النطق بهدوء.','طبقها في البيت.'],answer:'النتيجة: سلوك لغوي مهذب.'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'العد من 1 إلى 5 بالأصابع',explain:'العد الحسي يساعد الطفل يفهم إن الرقم يدل على كمية حقيقية وليس مجرد صوت.',example:'مسألة: عدّ التفاحات 🍎🍎🍎',steps:['أشر لكل تفاحة بإصبع واحد.','قل: واحد، اثنين، ثلاثة.','اجمع العدد الأخير وهو ناتج العد.'],answer:'الناتج: 3 تفاحات.'},
+    {title:'المقارنة بين كبير وصغير',explain:'نفرق بين الأشياء حسب الحجم الظاهر أمام العين.',example:'مسألة: أيهما أكبر؟ فيل 🐘 أم نملة 🐜',steps:['انظر لحجم كل شكل.','قارن المساحة التي يشغلها.'],answer:'الناتج: الفيل أكبر.'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ kg1:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'الحروف الهجائية بالحركات',explain:'الفتحة صوت مفتوح للأعلى، الكسرة للأسفل، والضمة بضم الشفتين.',example:'مثال: أَ (أسد) – إِ (إبرة) – أُ (أذن)',steps:['حدد مكان الحركة (فوق أو تحت الحرف).','انطق الحرف مع الحركة.','ادمج الحرف مع باقي حروف الكلمة.'],answer:'النتيجة: قراءة صحيحة للمقاطع.'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'الجمع البسيط بدون حمل',explain:'الجمع يعني ضم مجموعتين معاً لمعرفة الكل.',example:'مسألة: 2 + 3 = ؟',steps:['ضع 2 في ذهنك أو على يدك اليمنى.','ضع 3 على يدك اليسرى.','عدّ الكل معاً: 1، 2، 3، 4، 5.'],answer:'الناتج: 5'},
+    {title:'الطرح البسيط',explain:'الطرح يعني أخذ جزء من مجموعة ومعرفة الباقي.',example:'مسألة: 5 - 2 = ؟',steps:['ابدأ بالعدد الكبير (5).','احذف منه (2).','احسب المتبقي.'],answer:'الناتج: 3'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ kg2:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'المدود الثلاثة (ا، و، ي)',explain:'حروف المد تطيل صوت الحرف الذي قبلها ولا تقبل حركة عليها.',example:'مثال: كِتاب (مد بالألف) – نور (مد بالواو) – كريم (مد بالياء)',steps:['انظر للحرف السابق لحرف المد.','تأكد أن حرف المد خالٍ من التشكيل.','مدّ الصوت حركتين.'],answer:'النتيجة: تمييز المد عن الحركة القصيرة.'},
+    {title:'اللام الشمسية والقمرية',explain:'اللام القمرية تُنطق وعليها سكون، واللام الشمسية تُكتب ولا تُنطق ويأتي بعدها شدة.',example:'مثال: القمر (قمرية) – الشمس (شمسية)',steps:['انظر للحرف بعد (ال).','إذا كان عليه شدة فهي شمسية.','إذا نطقت اللام فهي قمرية.'],answer:'النتيجة: إملاء صحيح لـ (ال).'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'الجمع والطرح حتى 20',explain:'نستخدم إكمال العشرة لتسهيل الحساب الذهني السريع.',example:'مسألة: 8 + 6 = ؟',steps:['خذ 2 من الـ 6 لتكمل 8 إلى 10.','يتبقى من الـ 6 أربعة (4).','اجمع 10 + 4.'],answer:'الناتج: 14'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ kg3:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'التنوين وأنواعه',explain:'نون ساكنة تُنطق في آخر الاسم ولا تُكتب، وتظهر كفتحتين أو كسرتين أو ضمتين.',example:'مثال: كتابٌ – كتابٍ – كتاباً',steps:['تأكد أن الكلمة اسم.','انطق نوناً في الآخر للتجربة.','أضف ألفاً في تنوين الفتح إلا في حالات مثل التاء المربوطة.'],answer:'النتيجة: كتابة التنوين بلا أخطاء.'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'الضرب كجمع متكرر',explain:'الضرب هو اختصار لجمع عدد متساوٍ عدة مرات.',example:'مسألة: 3 × 4 = ؟',steps:['اكتبها كجمع متكرر: 4 + 4 + 4.','اجمع أول رقمين: 4 + 4 = 8.','أضف الثالث: 8 + 4 = 12.'],answer:'الناتج: 12'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ g1:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'أقسام الكلمة (اسم، فعل، حرف)',explain:'كل كلمة في اللغة العربية إما اسم أو فعل أو حرف.',example:'مثال: يكتبُ الطالبُ في الدفترِ',steps:['(يكتبُ): تدل على حدث وزمن ← فعل.','(الطالبُ): تقبل أل وتدل على شخص ← اسم.','(في): تربط بين الكلمات ← حرف.'],answer:'النتيجة: تصنيف الكلمات بدقة.'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'الجمع مع إعادة التسمية',explain:'نجمع الآحاد أولاً ثم العشرات، وإذا زاد الآحاد عن 9 نرحّل العشرة.',example:'مسألة: 27 + 15 = ؟',steps:['اجمع الآحاد: 7 + 5 = 12 (نكتب 2 ونرحّل 1 للعشرات).','اجمع العشرات: 2 + 1 + 1 (المرحّل) = 4.','اقرأ العدد من اليسار لليمين.'],answer:'الناتج: 42'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ g2:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'الجملة الاسمية والفعلية',explain:'الجملة الاسمية تبدأ باسم (مبتدأ + خبر)، والفعلية تبدأ بفعل (فعل + فاعل).',example:'مثال: الشمسُ مشرقةٌ / أشرقتِ الشمسُ',steps:['انظر لأول كلمة في الجملة.','إذا كانت اسماً فهي اسمية.','إذا كانت فعلاً فهي فعلية.'],answer:'النتيجة: تحديد نوع الجملة فوراً.'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'جدول الضرب والمسائل اللفظية',explain:'نحدد العدد الكلي للمجموعات وعدد العناصر في كل مجموعة.',example:'مسألة: اشترى أحمد 6 علب في كل علبة 7 أقلام، فكم قلماً معه؟',steps:['استخرج المعطيات: 6 مجموعات × 7 أقلام.','طبق الضرب: 6 × 7.','احسب الناتج.'],answer:'الناتج: 42 قلماً.'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ g3:[
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'الفاعل والمفعول به',explain:'الفاعل هو من قام بالفعل ويكون مرفوعاً، والمفعول به هو من وقع عليه الفعل ويكون منصوباً.',example:'مثال: قرأَ التلميذُ الدرسَ',steps:['اسأل (من قرأ؟) ← التلميذُ (فاعل مرفوع).','اسأل (ماذا قرأ؟) ← الدرسَ (مفعول به منصوب).'],answer:'النتيجة: إعراب وفهم الجملة الفعلية.'}
+   ]
+  },
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'القسمة المطولة البسيطة والكسور',explain:'القسمة هي توزيع بالتساوي، والكسر يمثل جزءاً من الكل.',example:'مسألة: 144 ÷ 12 = ؟',steps:['اسأل: ما العدد الذي إذا ضُرب في 12 يعطي 144؟','جرب 12 × 10 = 120، يتبقى 24.','12 × 2 = 24، إذن المجموع 12.'],answer:'الناتج: 12'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ g4:[
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'الضرب في مضاعفات العدد',explain:'نستخدم خاصية التوزيع لتبسيط ضرب الأعداد الكبيرة.',example:'مسألة: 25 × 16 = ؟',steps:['فكّ 16 إلى (4 × 4) أو (10 + 6).','اضرب 25 × 4 = 100.','اضرب 100 × 4.'],answer:'الناتج: 400'},
+    {title:'القيمة المكانية والصيغ العددية',explain:'تختلف قيمة الرقم حسب مكانه داخل العدد.',example:'مسألة: ما قيمة الرقم 7 في العدد 74,320؟',steps:['حدد خانة الرقم 7 وهي عشرات الألوف.','اضرب 7 × 10,000.'],answer:'الناتج: 70,000'}
+   ]
+  },
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'المبتدأ والخبر وعلامات الإعراب',explain:'المبتدأ والخبر ركنا الجملة الاسمية وهما مرفوعان دائماً.',example:'مثال: المهندسونَ بارعونَ',steps:['حدد نوع الكلمة: جمع مذكر سالم.','علامة رفع جمع المذكر السالم هي الواو.','إذن كلاهما مرفوع بالواو.'],answer:'النتيجة: إعراب صحيح لجمع المذكر السالم.'}
+   ]
+  },
+  {
+   subject:'الدراسات الاجتماعية',
+   topics:[
+    {title:'نهر النيل وحضارة مصر القديمة',explain:'نهر النيل ساعد المصري القديم على الاستقرار والزراعة وبناء الحضارة.',example:'سؤال: لماذا استقر المصري القديم عند ضفاف النيل؟',steps:['توافر المياه العذبة للري والشرب.','خصوبة التربة الزراعية.','سهولة النقل والتجارة شمالاً وجنوباً.'],answer:'الإجابة: لتوافر الماء والتربة الخصبة والاستقرار.'}
+   ]
+  },
+  {
+   subject:'العلوم',
+   topics:[
+    {title:'التكيف والبقاء',explain:'تغيرات تساعد الكائن الحي على البقاء في بيئته.',example:'مثال: آذان الثعلب الفنك الكبيرة للتخلص من حرارة الجسم.',steps:['حدد البيئة (صحراء حارة).','اربط الصفة بالوظيفة.'],answer:'النتيجة: تكيف تركيبي يبرد الجسم.'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ g5:[
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'جمع وطرح الكسور العشرية',explain:'نرتب العلامات العشرية تحت بعضها ونساوي الأجزاء بالأصفار قبل الجمع أو الطرح.',example:'مسألة: 3.75 + 1.25 = ؟',steps:['اجمع أجزاء المئة: 5 + 5 = 10 (0 ومعنا 1).','اجمع أجزاء العشرة: 7 + 2 + 1 = 10 (0 ومعنا 1).','اجمع الصحيح: 3 + 1 + 1 = 5.'],answer:'الناتج: 5.00 (أي 5)'}
+   ]
+  },
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'المضاف إليه',explain:'اسم يوضح اسماً قبله ويكون مجروراً دائماً.',example:'مثال: كتابُ العلومِ مفيدٌ',steps:['لاحظ نكرة (كتابُ) متبوعة بمعرفة (العلومِ).','اسأل: كتابُ ماذا؟ ← العلومِ.','إذن العلومِ مضاف إليه مجرور بالكسرة.'],answer:'النتيجة: تحديد المضاف إليه بسهولة.'}
+   ]
+  },
+  {
+   subject:'الدراسات الاجتماعية',
+   topics:[
+    {title:'الموارد الطبيعية والطاقة',explain:'الفرق بين الطاقة المتجددة (شمس، رياح، مياه) وغير المتجددة (بترول، فحم، غاز).',example:'سؤال: لماذا نفضل الطاقة الشمسية؟',steps:['نظيفة ولا تلوث البيئة.','متجددة ولا تنفد.'],answer:'الإجابة: لأنها صديقة للبيئة ومستدامة.'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ],
+ g6:[
+  {
+   subject:'الرياضيات',
+   topics:[
+    {title:'النسبة والمئوية',explain:'النسبة المئوية هي نسبة حدها الثاني 100، ونحسب جزءاً منها بضرب النسبة في الكل.',example:'مسألة: احسب 50% من 200',steps:['حوّل 50% إلى كسر: 50/100 = 1/2.','اضرب 1/2 × 200.'],answer:'الناتج: 100'}
+   ]
+  },
+  {
+   subject:'اللغة العربية',
+   topics:[
+    {title:'الأسماء الخمسة',explain:'أب، أخ، حم، فو، ذو — تُرفع بالواو وتُنصب بالألف وتُجر بالياء بشروط.',example:'مثال: جاءَ أخوكَ / رأيتُ أخاكَ / سلمتُ على أخيكَ',steps:['تأكد أنها مفردة ومضافة لغير ياء المتكلم.','حدد الموقع الإعرابي.','اختر العلامة الفرعية المناسبة.'],answer:'النتيجة: إعراب دقيق للأسماء الخمسة.'}
+   ]
+  },
+  {
+   subject:'الدراسات الاجتماعية',
+   topics:[
+    {title:'الوطن العربي وممراته المائية',explain:'تحكم الوطن العربي في مضائق مهمة جعله مركزاً للتجارة العالمية.',example:'سؤال: ما أهمية مضيق هرمز؟',steps:['يربط الخليج العربي بخليج عمان.','ممر رئيسي لتجارة النفط.'],answer:'الإجابة: ربط بحري وتجاري استراتيجي.'}
+   ]
+  },
+  {
+   subject:'التربية الدينية',
+   topics:[
+  {title:'سورة الإخلاص (آيات قصيرة)',explain:'﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾ — يعني ربنا واحد ومفيش زيه، وكلنا بنحتاجه.',example:'اقرأها 3 مرات بهدوء.',steps:['قول بسم الله.','اقرأ الآيات بصوت واضح.','افتكر إن ربنا واحد.'],answer:'الحل: ربنا واحد لا شريك له.'},
+  {title:'حديث: الكلمة الطيبة صدقة',explain:'قال ﷺ: «الكلمة الطيبة صدقة» — الكلام الحلو والضحكة الجميلة بتفرح الناس وبتاخد عليها ثواب.',example:'قول: شكراً، لو سمحت، السلام عليكم.',steps:['اختار كلام حلو.','ابتسم في وش صاحبك.'],answer:'الحل: الكلام الحلو صدقة.'},
+  {title:'الوضوء بسهولة',explain:'الوضوء نظافة قبل الصلاة؛ بنغسل الأعضاء بالماء من غير ما نفتح الحنفية على الآخر.',example:'إيدك ← بؤك ومناخيرك ← وشك ← دراعاتك ← راسك ← رجليك.',steps:['قول بسم الله.','اغسل إيدك ووشك ودراعاتك.','امسح راسك واغسل رجليك.'],answer:'الحل: وضوء صح ومية مش متهدرة.'},
+  {title:'الصلاة في 3 خطوات',explain:'بنصلي 5 مرات في اليوم (الفجر، الظهر، العصر، المغرب، العشاء) عشان نشكر ربنا.',example:'تقف للقبلة ← تركع وتسجد ← تسلم.',steps:['اتوضأ وقف للقبلة.','اقرأ واركع واسجد بهدوء.','قول السلام عليكم ورحمة الله.'],answer:'الحل: 5 صلوات في اليوم.'},
+  {title:'الحفاظ على البيئة',explain:'الشارع والشجر والمية أمانة؛ نرمي الزبالة في السلة وما نقطعش الشجر.',example:'ورقة فاضية؟ حطها في السلة مش في الأرض.',steps:['متترمش حاجة في الأرض.','اقفل المية والنور بعد ما تخلص.'],answer:'الحل: بيئة نضيفة وجميلة.'}
+]
+  }
+ ]
+};
+let selectedCurrSubjectIdx=0;
+let selectedCurrLessonIdx=0;
+function build50Lessons(subjectName, levelName, baseTopics){
+ const safeBase = (baseTopics && baseTopics.length) ? baseTopics : [{
+  title: 'درس مباشر',
+  explain: 'فكرة الدرس باختصار.',
+  example: 'مثال سريع',
+  steps: ['اقرأ السؤال.', 'نفذ الخطوة.'],
+  answer: 'الحل: صحيح.'
+ }];
+ const isMath = subjectName.includes('رياض');
+ const isHistory = subjectName.includes('دراسات') || subjectName.includes('تاريخ');
+ const isReligion = subjectName.includes('دين');
+ const out = [];
+ for(let i=0;i<50;i++){
+  const lessonNum = i + 1;
+  if(isMath){
+   const a = 20 + ((lessonNum * 5) % 45);
+   const b = 15 + ((lessonNum * 7) % 35);
+   const useAdd = (lessonNum % 2 === 1);
+   const expr = useAdd ? `${a} + ${b}` : `${a + b} - ${b}`;
+   const ans = useAdd ? (a + b) : a;
+   const action = useAdd
+    ? `هنجمع العددين على بعض: ${a} + ${b} = ${ans}`
+    : `هنطرح العددين من بعض: ${a + b} - ${b} = ${ans}`;
+   out.push({
+    lessonNo: lessonNum,
+    title: `الدرس ${lessonNum}: ${expr}`,
+    explain: useAdd ? `اجمع ${a} و ${b} على بعض.` : `اطرح ${b} من ${a + b}.`,
+    fullLesson: action,
+    example: `${expr} = ${ans}`,
+    steps: [useAdd ? `حط ${a} في دماغك وزود ${b}.` : `ابدأ من ${a + b} وشيل ${b}.`, `اكتب الناتج: ${ans}`],
+    answer: `الحل: ${ans}`
+   });
+   continue;
+  }
+  const base = safeBase[i % safeBase.length];
+  const title = i < safeBase.length ? `الدرس ${lessonNum}: ${base.title}` : `الدرس ${lessonNum}: ${base.title} (${lessonNum})`;
+  const directExplain = isReligion
+   ? `${base.explain} (${base.example})`
+   : isHistory
+   ? `المعلومة: ${base.explain}`
+   : base.explain;
+  out.push({
+   lessonNo: lessonNum,
+   title,
+   explain: base.explain,
+   fullLesson: directExplain,
+   example: base.example,
+   steps: base.steps || ['اقرأ الفكرة.', 'طبقها.'],
+   answer: base.answer
+  });
+ }
+ return out;
+}
+function enrichTopics(list, subjectName, levelName){
+ return build50Lessons(subjectName || 'المادة', levelName || '', list);
+}
+function getStudentHeroLabel(){
+ if(!userData)return '';
+ const isFemale=userData.gender==='female';
+ return `${userData.childName} ${isFemale?'البطلة':'البطل'}`;
+}
+function renderCurriculum(){
+ if(!userData)return;
+ const lvl=userData.level;
+ document.getElementById('currHeroTitle').innerText=getStudentHeroLabel();
+ document.getElementById('currLevelLabel').innerText='السنة الدراسية: '+levels[lvl].name;
+ const subjects=CURRICULUM_MEMO[lvl]||CURRICULUM_MEMO.buds;
+ if(selectedCurrSubjectIdx>=subjects.length)selectedCurrSubjectIdx=0;
+ const bar=document.getElementById('currSubjectsBar');
+ bar.innerHTML='';
+ subjects.forEach((subj,i)=>{
+  const btn=document.createElement('button');
+  btn.className='curr-subj-btn'+(i===selectedCurrSubjectIdx?' active':'');
+  btn.textContent=subj.subject;
+  btn.onclick=()=>{selectedCurrSubjectIdx=i;selectedCurrLessonIdx=0;renderCurriculum();};
+  bar.appendChild(btn);
+ });
+ const current=subjects[selectedCurrSubjectIdx];
+ const lessons=enrichTopics(current.topics||[], current.subject, levels[lvl].name);
+ if(selectedCurrLessonIdx>=lessons.length)selectedCurrLessonIdx=0;
+ const t=lessons[selectedCurrLessonIdx];
+ const sheet=document.getElementById('currMemoSheet');
+ sheet.innerHTML=`
+  <h2 style="margin:0 0 14px;color:#0052d4">📖 مذكرة مادة: ${current.subject} — الدرس ${selectedCurrLessonIdx+1} من ${lessons.length}</h2>
+  <div class="memo-topic">
+   <h3>${t.title}</h3>
+   <p class="memo-explain"><b>الخلاصة:</b> ${t.explain}</p>
+   <div class="memo-full-box"><b>شرح الدرس كاملاً:</b><br>${t.fullLesson}</div>
+   <div class="memo-example">
+    <div><b>${t.example}</b></div>
+    <ul class="memo-steps">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+    <div class="memo-answer">${t.answer}</div>
+   </div>
+  </div>
+ `;
+ const jumpInp=document.getElementById('jumpLessonInput');
+ if(jumpInp){jumpInp.max=lessons.length;jumpInp.value=selectedCurrLessonIdx+1;}
+ document.getElementById('currLessonCounter').innerText=`الدرس ${selectedCurrLessonIdx+1} / ${lessons.length}`;
+ document.getElementById('prevLessonBtn').disabled=(selectedCurrLessonIdx===0);
+ document.getElementById('nextLessonBtn').innerText=(selectedCurrLessonIdx<lessons.length-1)?'الدرس التالي ➡️':'العودة لأول درس 🔄';
+}
+function nextCurriculumLesson(){
+ if(!userData)return;
+ const subjects=CURRICULUM_MEMO[userData.level]||CURRICULUM_MEMO.buds;
+ const current=subjects[selectedCurrSubjectIdx];
+ const lessons=enrichTopics((current?.topics)||[], current?.subject, levels[userData.level].name);
+ if(!lessons.length)return;
+ selectedCurrLessonIdx=(selectedCurrLessonIdx+1)%lessons.length;
+ renderCurriculum();
+ document.getElementById('currMemoSheet').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function prevCurriculumLesson(){
+ if(!userData)return;
+ const subjects=CURRICULUM_MEMO[userData.level]||CURRICULUM_MEMO.buds;
+ const current=subjects[selectedCurrSubjectIdx];
+ const lessons=enrichTopics((current?.topics)||[], current?.subject, levels[userData.level].name);
+ if(!lessons.length)return;
+ selectedCurrLessonIdx=Math.max(0,selectedCurrLessonIdx-1);
+ renderCurriculum();
+}
+function jumpToCurriculumLesson(){
+ if(!userData)return;
+ const inp=document.getElementById('jumpLessonInput');
+ if(!inp)return;
+ const subjects=CURRICULUM_MEMO[userData.level]||CURRICULUM_MEMO.buds;
+ const current=subjects[selectedCurrSubjectIdx];
+ const lessons=enrichTopics((current?.topics)||[], current?.subject, levels[userData.level].name);
+ const target=parseInt(inp.value,10);
+ if(!target||target<1||target>lessons.length){
+  alert(`اكتب رقم درس صحيح من 1 إلى ${lessons.length}`);
+  return;
+ }
+ selectedCurrLessonIdx=target-1;
+ renderCurriculum();
+ document.getElementById('currMemoSheet').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function saveLogin(){
+ const parentName=document.getElementById('parentName').value.trim(),childName=document.getElementById('childName').value.trim(),parentPhone=document.getElementById('parentPhone').value.trim();
+ const gender=document.getElementById('childGender').value||'male';
+ if(!parentName||!childName||!parentPhone){alert('من فضلك اكتب اسم ولي الأمر واسم الطالب ورقم التليفون.');return}
+ mathStreak=0;mathOpTurn=0;historyTestRound=0;historyAnsweredCount=0;historyCorrectCount=0;historyResultAwarded=false;score=0;selectedCertStage=null;
+ userData={parentName,childName,parentPhone,gender,level:document.getElementById('childLevel').value,points:100,hwDay:1,hwDoneDate:'',usedMath:[],guideDismissed:false};
+ save();
+ initApp();
+ document.getElementById('welcomeModal').classList.remove('hidden');
+}
+function initApp(){
+ if(!userData)return;
+ document.title=BRAND_NAME;
+ document.getElementById('brandHeaderTitle').innerText='🌈 '+BRAND_NAME;
+ document.querySelectorAll('.brand-name-slot').forEach(el=>el.innerText=BRAND_NAME);
+ document.getElementById('loginScreen').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');
+ document.getElementById('levelSwitcher').value=userData.level;
+ syncHelpIcon();
+ applyLevelVisibility();updateBadge();renderCurriculum();setupDictation();generateMathQuestion();renderMultiplicationSection();renderNumbersRange(1,100);renderHistory();renderAnimals();setDrawMode('ar');initMemory();setupQuran();renderHomework();checkAmusementLock();updateCertificateUI();
+}
+function syncHelpIcon(){
+ const dismissed=!!(userData&&userData.guideDismissed);
+ document.getElementById('helpTopBtn').classList.toggle('hidden',!dismissed);
+}
+function closeWelcomeAndShowGuide(){
+ document.getElementById('welcomeModal').classList.add('hidden');
+ if(!userData||!userData.guideDismissed){
+  document.getElementById('guideModal').classList.remove('hidden');
+ }else{
+  syncHelpIcon();
+ }
+}
+function openPointsGuideModal(){
+ document.getElementById('guideModal').classList.remove('hidden');
+}
+function dismissPointsGuide(){
+ if(userData){userData.guideDismissed=true;save();}
+ document.getElementById('guideModal').classList.add('hidden');
+ syncHelpIcon();
+}
+function applyLevelVisibility(){
+ const isHistory=['g4','g5','g6'].includes(userData.level);
+ document.getElementById('tabBtnHistory').classList.toggle('hidden',!isHistory);
+ const activeTab=document.querySelector('.tab.active');
+ if(!isHistory && activeTab && activeTab.id==='tabBtnHistory'){
+  showTab('dictation',document.querySelector('.tab'));
+ }
+}
+function updateBadge(){document.getElementById('studentHeroBadge').innerText=getStudentHeroLabel();document.getElementById('userBadge').innerText=`${levels[userData.level].name} | النقاط: ${userData.points||0}`}
+function addPoints(n){userData.points=(userData.points||0)+n;save();updateBadge();updateCertificateUI()}
+function changeLevel(v){userData.level=v;userData.hwDoneDate='';mathStreak=0;historyTestRound=0;save();applyLevelVisibility();renderCurriculum();setupDictation();generateMathQuestion();renderMultiplicationSection();renderHistory();renderHomework();updateBadge();checkAmusementLock();updateCertificateUI()}
+function resetAccount(){logoutAccount()}
+function logoutAccount(){
+ if(confirm('تسجيل خروج؟ سيتم تصفير بيانات الحساب والنقاط والواجب عند الدخول مرة أخرى.')){
+  localStorage.removeItem(STORE);
+  localStorage.removeItem('noor_user_v5');
+  localStorage.removeItem('noor_user_v4');
+  localStorage.removeItem('noor_user_v3');
+  localStorage.removeItem('noor_user_v2');
+  localStorage.removeItem('noor_user');
+  userData=null;
+  location.reload();
+ }
+}
+function normalizePhoneWA(raw){
+ let digits=(raw||'').replace(/\D/g,'');
+ if(!digits)return '';
+ if(digits.startsWith('00'))digits=digits.slice(2);
+ if(digits.startsWith('0')&&digits.length===11)digits='2'+digits;
+ return digits;
+}
+function sendCertificateWA(stage){
+ const pts=userData?(userData.points||0):0;
+ const st=stage||[...CERT_STAGES].reverse().find(s=>pts>=s.points)||CERT_STAGES[0];
+ const phone=normalizePhoneWA(userData&&userData.parentPhone);
+ const name=userData?userData.childName:'';
+ const lvl=userData?levels[userData.level].name:'';
+ const text=`${st.badge} ${st.title} من ${BRAND_NAME}%0Aالطالب: ${encodeURIComponent(name)}%0Aالتقدير: ${encodeURIComponent(st.rank)}%0Aالمستوى: ${encodeURIComponent(lvl)}%0Aالنقاط: ${pts}%0Aتم فتح نافذة الطباعة لحفظ الشهادة PDF وإرفاقها على واتساب.`;
+ downloadCertificatePDF();
+ const url=phone?`https://wa.me/${phone}?text=${text}`:`https://wa.me/?text=${text}`;
+ window.open(url,'_blank');
+}
+function openWhatsAppGroup(){
+ const link=(WHATSAPP_GROUP_LINK||'').trim();
+ if(!link||link.includes('REPLACE_WITH_YOUR_GROUP_LINK')){
+  alert('ضع لينك جروب الحضانة في المتغير WHATSAPP_GROUP_LINK داخل الكود.');
+  return;
+ }
+ window.open(link,'_blank');
+}
+function showTab(id,btn){
+ document.querySelectorAll('section[id^="tab-"]').forEach(x=>x.classList.add('hidden'));
+ document.getElementById('tab-'+id).classList.remove('hidden');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='amusement')checkAmusementLock();
+ if(id==='certificate')updateCertificateUI();
+ if(id==='quran'&&!document.getElementById('surahSelect').options.length)setupQuran();
+}
+
+function speak(text,lang='ar-EG'){
+ if(!('speechSynthesis'in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.88;
+ try{const voices=speechSynthesis.getVoices()||[];let v=voices.find(x=>x.lang&&x.lang.toLowerCase()==='ar-eg')||voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith('ar'));if(v)u.voice=v;}catch(_){}speechSynthesis.speak(u);
+}
+
+function setupDictation(){const l=levels[userData.level];document.getElementById('dictationLevelLabel').innerText='المستوى: '+l.name;dictIndex=0;currentWord=l.dict[0];document.getElementById('dictationResult').innerText='';document.getElementById('dictationInput').value=''}
+function speakDictation(){speak(currentWord)}
+function checkDictation(){const val=document.getElementById('dictationInput').value.trim(),r=document.getElementById('dictationResult');if(val===currentWord){r.innerText='برافو عليك يا بطل! إجابة صح 👏 (+10 نقاط)';r.style.color='green';addPoints(10)}else{r.innerText='لسه فيها غلطة يا بطل، جرّب تاني.';r.style.color='red'}}
+function nextDictation(){const a=levels[userData.level].dict;dictIndex=(dictIndex+1)%a.length;currentWord=a[dictIndex];document.getElementById('dictationInput').value='';document.getElementById('dictationResult').innerText='';speakDictation()}
+
+// رياضيات متنوعة بدون تكرار لكل صف
+function normalizeNum(s){return (s||'').trim().replace(/[٠-٩]/g,d=>'0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]).replace(/[۰-۹]/g,d=>'0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]).replace(/\s+/g,'')}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function buildUniqueMath(lvl){
+ const used=new Set(userData.usedMath||[]);
+ const opsByLevel={
+  kg1:['+','-'],kg2:['+','-','+'],kg3:['+','-','×'],g1:['+','-','×'],
+  g2:['+','-','×','÷'],g3:['÷','+','-','×'],g4:['+','-','×','÷'],g5:['×','÷','+','-'],g6:['÷','×','-','+']
+ };
+ const ops=opsByLevel[lvl]||['+','-'];
+ for(let attempt=0;attempt<250;attempt++){
+  const op=ops[(mathOpTurn+attempt)%ops.length];
+  const extra=Math.floor(attempt/60)*4;
+  let expr='',ans='',stage='';
+  if(lvl==='kg1'){
+   if(op==='+'){const a=randInt(1,6+extra),b=randInt(1,5+extra);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(4,10+extra),b=randInt(1,a-1);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='kg2'){
+   if(op==='+'){const a=randInt(6,18+extra),b=randInt(2,10+extra);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(8,20+extra),b=randInt(1,a-1);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='kg3'){
+   if(op==='×'){const a=randInt(2,6),b=randInt(2,6);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب بسيط'}
+   else if(op==='+'){const a=randInt(12,40+extra),b=randInt(5,18+extra);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(18,45+extra),b=randInt(4,15);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='g1'){
+   if(op==='×'){const a=randInt(2,8),b=randInt(2,9);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب'}
+   else if(op==='+'){const a=randInt(20,75+extra),b=randInt(10,30+extra);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(30,95+extra),b=randInt(10,25);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='g2'){
+   if(op==='÷'){const b=randInt(2,8),r=randInt(2,10);expr=`${r*b} ÷ ${b}`;ans=String(r);stage='قسمة'}
+   else if(op==='×'){const a=randInt(3,10+extra),b=randInt(2,10);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب'}
+   else if(op==='+'){const a=randInt(45,140+extra),b=randInt(15,60);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(60,160+extra),b=randInt(15,50);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='g3'){
+   if(op==='÷'){const b=randInt(3,12),r=randInt(3,14+extra);expr=`${r*b} ÷ ${b}`;ans=String(r);stage='قسمة'}
+   else if(op==='×'){const a=randInt(5,14+extra),b=randInt(3,10);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب'}
+   else if(op==='+'){const a=randInt(110,320+extra),b=randInt(30,150);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(150,380+extra),b=randInt(40,120);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='g4'){
+   if(op==='÷'){const b=randInt(4,12),r=randInt(8,25+extra);expr=`${r*b} ÷ ${b}`;ans=String(r);stage='قسمة'}
+   else if(op==='×'){const a=randInt(12,35+extra),b=randInt(3,9);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب'}
+   else if(op==='+'){const a=randInt(250,700+extra),b=randInt(80,260);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(300,850+extra),b=randInt(90,250);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else if(lvl==='g5'){
+   if(op==='÷'){const b=randInt(5,15),r=randInt(12,35+extra);expr=`${r*b} ÷ ${b}`;ans=String(r);stage='قسمة'}
+   else if(op==='×'){const a=randInt(18,50+extra),b=randInt(4,12);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب'}
+   else if(op==='+'){const a=randInt(400,1200+extra),b=randInt(120,450);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(500,1400+extra),b=randInt(150,420);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }else{
+   if(op==='÷'){const b=randInt(6,18),r=randInt(15,45+extra);expr=`${r*b} ÷ ${b}`;ans=String(r);stage='قسمة'}
+   else if(op==='×'){const a=randInt(24,75+extra),b=randInt(5,14);expr=`${a} × ${b}`;ans=String(a*b);stage='ضرب'}
+   else if(op==='+'){const a=randInt(800,2500+extra),b=randInt(250,900);expr=`${a} + ${b}`;ans=String(a+b);stage='جمع'}
+   else{const a=randInt(1000,2800+extra),b=randInt(300,850);expr=`${a} - ${b}`;ans=String(a-b);stage='طرح'}
+  }
+  const key=`${lvl}:${expr}`;
+  if(!used.has(key)){
+   mathOpTurn++;
+   userData.usedMath=userData.usedMath||[];
+   userData.usedMath.push(key);
+   save();
+   return{q:expr+' = ?',ans,stage};
+  }
+ }
+ const x=Date.now()%97+10,y=Date.now()%31+5;
+ return{q:`${x} + ${y} = ?`,ans:String(x+y),stage:'تحدي إضافي'};
+}
+function generateMathQuestion(){
+ const lvl=userData.level;
+ document.getElementById('mathLevelLabel').innerText='المستوى: '+levels[lvl].name;
+ document.getElementById('mathStreak').innerText='سلسلة الإجابات الصحيحة: '+mathStreak;
+ document.getElementById('mathFeedback').innerText='';
+ document.getElementById('mathAnswer').value='';
+ if(lvl==='buds'){
+  document.getElementById('mathBudsNotice').classList.remove('hidden');
+  document.getElementById('mathWorkspace').classList.add('hidden');
+  return;
+ }
+ document.getElementById('mathBudsNotice').classList.add('hidden');
+ document.getElementById('mathWorkspace').classList.remove('hidden');
+ currentMath=buildUniqueMath(lvl);
+ document.getElementById('mathStageTitle').innerText='المرحلة: '+currentMath.stage;
+ document.getElementById('mathQuestion').innerText=currentMath.q;
+ document.getElementById('mathCount').innerText=(userData.usedMath||[]).filter(k=>k.startsWith(lvl+':')).length;
+}
+function checkMath(){
+ if(!currentMath)return;
+ const val=normalizeNum(document.getElementById('mathAnswer').value);
+ const fb=document.getElementById('mathFeedback');
+ if(val===normalizeNum(currentMath.ans)){
+  mathStreak++;
+  const bonus=15+Math.min(mathStreak*3,15);
+  addPoints(bonus);
+  fb.style.color='green';
+  fb.innerText=`ممتاز! الإجابة ${currentMath.ans} صحيحة (+${bonus} نقطة)`;
+  document.getElementById('mathStreak').innerText='سلسلة الإجابات الصحيحة: '+mathStreak;
+  setTimeout(generateMathQuestion,950);
+ }else{
+  mathStreak=0;
+  document.getElementById('mathStreak').innerText='سلسلة الإجابات الصحيحة: 0';
+  fb.style.color='red';
+  fb.innerText='إجابة غير صحيحة، حاول تاني أو انتقل لمسألة جديدة!';
+ }
+}
+
+// قسم جدول الضرب (من 1 إلى 12 — من KG1 إلى 6 ابتدائي)
+function renderMultiplicationSection(){
+ const lvl=userData.level;
+ document.getElementById('multLevelLabel').innerText='المستوى: '+levels[lvl].name;
+ const notice=document.getElementById('multBudsNotice');
+ const ws=document.getElementById('multWorkspace');
+ if(lvl==='buds'){
+  notice.classList.remove('hidden');
+  ws.classList.add('hidden');
+  return;
+ }
+ notice.classList.add('hidden');
+ ws.classList.remove('hidden');
+ const tb=document.getElementById('multToolbar');
+ tb.innerHTML='';
+ for(let t=1;t<=12;t++){
+  const b=document.createElement('button');
+  b.className='mult-btn'+(t===currentMultTable?' active':'');
+  b.textContent='جدول '+t;
+  b.onclick=()=>selectMultTable(t);
+  tb.appendChild(b);
+ }
+ showMultTableRows(currentMultTable);
+}
+function selectMultTable(t){
+ currentMultTable=t;
+ document.querySelectorAll('.mult-btn').forEach((btn,i)=>btn.classList.toggle('active',i+1===t));
+ showMultTableRows(t);
+}
+function showMultTableRows(t){
+ document.getElementById('multSelectedTitle').innerText=`جدول ضرب رقم ${t} (من 1 إلى 12)`;
+ const grid=document.getElementById('multGrid');
+ grid.innerHTML='';
+ for(let i=1;i<=12;i++){
+  const res=t*i;
+  const row=document.createElement('div');
+  row.className='mult-row';
+  row.textContent=`${t} × ${i} = ${res}`;
+  row.onclick=()=>speak(`${t} في ${i} يساوي ${res}`,'ar-EG');
+  grid.appendChild(row);
+ }
+}
+
+// قسم الأرقام (1 – 1000) ينور ويطفي وينطق بالعربي
+function renderNumbersRange(start,end){
+ const grid=document.getElementById('numbersGrid');
+ grid.innerHTML='';
+ for(let n=start;n<=end;n++){
+  const tile=document.createElement('div');
+  tile.className='num-tile';
+  tile.id='numTile_'+n;
+  tile.textContent=n;
+  tile.onclick=()=>triggerNumberGlow(n,tile);
+  grid.appendChild(tile);
+ }
+}
+function setNumRange(start,end){
+ renderNumbersRange(start,end);
+ document.getElementById('numLastSpoken').innerText=`عرض الأرقام من ${start} إلى ${end}`;
+}
+function triggerNumberGlow(n,tile){
+ if(!tile)tile=document.getElementById('numTile_'+n);
+ if(tile){
+  tile.classList.remove('glow-on');
+  void tile.offsetWidth;
+  tile.classList.add('glow-on');
+  setTimeout(()=>tile.classList.remove('glow-on'),680);
+ }
+ document.getElementById('numLastSpoken').innerText=`الرقم: ${n}`;
+ speak(String(n),'ar-EG');
+}
+function jumpToNumber(val){
+ const n=parseInt(val,10);
+ if(!n||n<1||n>1000)return;
+ let start=1,end=100;
+ if(n>100&&n<=300){start=101;end=300}
+ else if(n>300&&n<=600){start=301;end=600}
+ else if(n>600){start=601;end=1000}
+ renderNumbersRange(start,end);
+ const tile=document.getElementById('numTile_'+n);
+ if(tile){tile.scrollIntoView({behavior:'smooth',block:'center'});triggerNumberGlow(n,tile)}
+}
+
+// التاريخ
+function renderHistory(){
+ const lvl=userData.level,box=document.getElementById('historyContent'),notice=document.getElementById('historyLockedNotice'),meta=document.getElementById('historyQuizMeta'),resBox=document.getElementById('historyResultBox');
+ document.getElementById('historyLevelLabel').innerText='المستوى: '+levels[lvl].name;
+ if(!historyBank[lvl]){
+  notice.classList.remove('hidden');meta.classList.add('hidden');resBox.classList.add('hidden');box.innerHTML='';return;
+ }
+ notice.classList.add('hidden');meta.classList.remove('hidden');resBox.classList.remove('hidden');
+ const bank=historyBank[lvl];
+ const testIdx=historyTestRound%bank.tests.length;
+ const qs=bank.tests[testIdx];
+ historyAnsweredCount=0;historyCorrectCount=0;historyResultAwarded=false;
+ document.getElementById('historyScoreText').innerText='';
+ document.getElementById('historyRetryBtn').classList.add('hidden');
+ meta.innerHTML=`<b>${bank.subject}</b> — الاختبار رقم <b>${testIdx+1}</b> (20 سؤال). بعد ما تختار الإجابة مش هتتعدل تاني، وفي الآخر دوس <b>النتيجة</b>.`;
+ box.innerHTML='';
+ qs.forEach((item,idx)=>{
+  const card=document.createElement('div');card.className='history-card';
+  card.innerHTML=`<p style="margin:0 0 8px"><b>${idx+1}. ${item.q}</b></p><div class="choices" id="hChoices_${idx}"></div><p class="feedback" id="hFb_${idx}"></p>`;
+  box.appendChild(card);
+  const cBox=card.querySelector(`#hChoices_${idx}`);
+  const shuffled=[...item.c].sort(()=>Math.random()-.5);
+  shuffled.forEach(ch=>{
+   const btn=document.createElement('button');btn.className='choice-btn';btn.textContent=ch;
+   btn.onclick=()=>{
+    cBox.querySelectorAll('button').forEach(b=>b.disabled=true);
+    historyAnsweredCount++;
+    const fb=card.querySelector(`#hFb_${idx}`);
+    if(ch===item.a){btn.classList.add('correct');historyCorrectCount++;fb.style.color='green';fb.innerText='إجابة صح!'}
+    else{btn.classList.add('wrong');fb.style.color='red';fb.innerText='إجابة غلط — الصح: '+item.a}
+   };
+   cBox.appendChild(btn);
+  });
+ });
+}
+function showHistoryResult(){
+ const total=(historyBank[userData.level]?.tests?.[historyTestRound%historyBank[userData.level].tests.length]?.length)||20;
+ const pct=Math.round((historyCorrectCount/total)*100);
+ const out=document.getElementById('historyScoreText');
+ out.style.color=pct>=70?'green':'#c0392b';
+ out.innerText=`نتيجتك: ${pct}% (${historyCorrectCount} من ${total} صح) — جاوبت على ${historyAnsweredCount} من ${total}.`;
+ if(!historyResultAwarded && historyAnsweredCount>0){
+  historyResultAwarded=true;
+  addPoints(historyCorrectCount*10);
+ }
+ document.getElementById('historyRetryBtn').classList.remove('hidden');
+}
+function startAnotherHistoryTest(){
+ historyTestRound++;
+ renderHistory();
+ document.getElementById('tab-history').scrollIntoView({behavior:'smooth'});
+}
+
+// الحروف والصور مرتبة بدقة من الألف (أ) إلى الياء (ي)
+const alphabetCards=[
+ ['أ','🐇','أرنب'],
+ ['ب','🦆','بطة'],
+ ['ت','🍎','تفاحة'],
+ ['ث','🦊','ثعلب'],
+ ['ج','🐪','جمل'],
+ ['ح','🐴','حصان'],
+ ['خ','🐑','خروف'],
+ ['د','🐬','دلفين'],
+ ['ذ','🐺','ذئب'],
+ ['ر','🍎','رمان'],
+ ['ز','🦒','زرافة'],
+ ['س','🐟','سمكة'],
+ ['ش','☀️','شمس'],
+ ['ص','🦅','صقر'],
+ ['ض','🐸','ضفدع'],
+ ['ط','🦚','طاووس'],
+ ['ظ','✉️','ظرف'],
+ ['ع','🍇','عنب'],
+ ['غ','🦌','غزال'],
+ ['ف','🐘','فيل'],
+ ['ق','🐱','قطة'],
+ ['ك','🐶','كلب'],
+ ['ل','🍋','ليمون'],
+ ['م','🍌','موزة'],
+ ['ن','🐝','نحلة'],
+ ['هـ','🎁','هدية'],
+ ['و','🌹','وردة'],
+ ['ي','🕊️','يمامة']
+];
+function renderAnimals(){
+ const g=document.getElementById('animalsGrid');g.innerHTML='';
+ alphabetCards.forEach(([letter,icon,name])=>{
+  const d=document.createElement('div');d.className='animal';
+  d.innerHTML=`<span class="letter-badge">${letter}</span><span class="animal-icon">${icon}</span><b style="font-size:1.15rem">${name}</b>`;
+  d.onclick=()=>speak(`${letter}، ${name}`,'ar-EG');
+  g.appendChild(d);
+ });
+}
+
+let selectedCertStage=null;
+// الشهادة مراحل (1000 / 5000 / 10000)
+function updateCertificateUI(){
+ if(!userData)return;
+ const pts=userData.points||0;
+ const pct=Math.min(100,Math.round((pts/CERT_TARGET)*100));
+ document.getElementById('certProgressBar').style.width=pct+'%';
+ const nextStage=CERT_STAGES.find(s=>pts<s.points);
+ document.getElementById('certProgressText').innerText=nextStage
+  ?`نقاطك الحالية: ${pts} / ${CERT_TARGET} (${pct}%) — فاضلك ${nextStage.points-pts} نقطة على "${nextStage.title}".`
+  :`مبروك! وصلت لأعلى مرحلة (${pts} نقطة) — أفضل طالب على مستوى ${BRAND_NAME}.`;
+ const grid=document.getElementById('certStagesGrid');
+ const actions=document.getElementById('certClaimActions');
+ grid.innerHTML='';
+ actions.innerHTML='';
+ let highestUnlocked=null;
+ CERT_STAGES.forEach((st,idx)=>{
+  const unlocked=pts>=st.points;
+  if(unlocked)highestUnlocked=idx;
+  const card=document.createElement('div');
+  card.className='stage-card '+(unlocked?'unlocked':'locked');
+  card.innerHTML=`<div style="font-size:2rem">${st.badge}</div><b>${st.title}</b><div style="margin:6px 0;color:#0052d4;font-weight:bold">${st.points.toLocaleString()} نقطة</div><small>${unlocked?'مفتوحة ✅':'مقفولة 🔒'}</small>`;
+  grid.appendChild(card);
+  if(unlocked){
+   const btn=document.createElement('button');
+   btn.className='btn gold';
+   btn.textContent=`🎁 استلام ${st.title} (${st.points} نقطة)`;
+   btn.onclick=()=>claimCertificateStage(idx,true);
+   actions.appendChild(btn);
+  }
+ });
+ const unlockedBox=document.getElementById('certUnlocked');
+ if(highestUnlocked!==null){
+  const activeIdx=(selectedCertStage!==null && pts>=CERT_STAGES[selectedCertStage].points)?selectedCertStage:highestUnlocked;
+  renderCertificatePreview(activeIdx);
+  unlockedBox.classList.remove('hidden');
+ }else{
+  unlockedBox.classList.add('hidden');
+ }
+}
+function renderCertificatePreview(idx){
+ const st=CERT_STAGES[idx]||CERT_STAGES[0];
+ selectedCertStage=idx;
+ document.getElementById('certBadgeIcon').innerText=st.badge;
+ document.getElementById('certStageTitle').innerText=st.title;
+ document.getElementById('certRankLabel').innerText=st.rank;
+ document.getElementById('certChildName').innerText=userData.childName;
+ document.getElementById('certPoints').innerText=userData.points||0;
+ document.getElementById('certLevel').innerText=levels[userData.level].name;
+ document.getElementById('certDate').innerText=today();
+}
+function claimCertificateStage(idx,sendWA){
+ if(!userData)return;
+ const st=CERT_STAGES[idx];
+ if(!st||(userData.points||0)<st.points)return;
+ renderCertificatePreview(idx);
+ document.getElementById('certUnlocked').classList.remove('hidden');
+ if(sendWA)sendCertificateWA(st);
+}
+function claimSelectedCertificateWA(){
+ if(!userData)return;
+ const pts=userData.points||0;
+ const unlockedStages=CERT_STAGES.filter(s=>pts>=s.points);
+ if(!unlockedStages.length)return;
+ const st=(selectedCertStage!==null && pts>=CERT_STAGES[selectedCertStage].points)?CERT_STAGES[selectedCertStage]:unlockedStages[unlockedStages.length-1];
+ sendCertificateWA(st);
+}
+function downloadCertificatePDF(){window.print()}
+
+// قسم الرسم: حروف عربي، إنجليزي، وأرقام مع رسم الطالب فوق القالب مباشرة
+const arChars='أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+const enChars='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const numChars=['0','1','2','3','4','5','6','7','8','9','10'];
+let drawMode='ar',charIdx=0,drawing=false,lastPt=null;
+const canvas=document.getElementById('drawCanvas'),ctx=canvas.getContext('2d');
+const guideCanvas=document.getElementById('guideCanvas'),gctx=guideCanvas.getContext('2d');
+
+function getDrawList(){
+ if(drawMode==='en')return enChars;
+ if(drawMode==='num')return numChars;
+ return arChars;
+}
+function setDrawMode(mode){drawMode=mode;charIdx=0;updateDrawGuide()}
+function setDrawLang(l){setDrawMode(l==='en'?'en':'ar')}
+function nextChar(){const list=getDrawList();charIdx=(charIdx+1)%list.length;updateDrawGuide()}
+function drawGuideSymbol(ch){
+ gctx.clearRect(0,0,guideCanvas.width,guideCanvas.height);
+ gctx.save();
+ gctx.strokeStyle='#d0d7de';
+ gctx.lineWidth=2;
+ gctx.setLineDash([6,6]);
+ gctx.strokeRect(18,18,guideCanvas.width-36,guideCanvas.height-36);
+ gctx.setLineDash([]);
+ const fontSize=ch.length>1?125:175;
+ gctx.font=`bold ${fontSize}px Tahoma,Arial,sans-serif`;
+ gctx.textAlign='center';
+ gctx.textBaseline='middle';
+ gctx.fillStyle='#eef1f5';
+ gctx.fillText(ch,guideCanvas.width/2,guideCanvas.height/2+4);
+ gctx.strokeStyle='#b2bec3';
+ gctx.lineWidth=2;
+ gctx.setLineDash([8,8]);
+ gctx.strokeText(ch,guideCanvas.width/2,guideCanvas.height/2+4);
+ gctx.restore();
+}
+function updateDrawGuide(){
+ const ch=getDrawList()[charIdx];
+ const label=drawMode==='num'?'الرقم: ':drawMode==='en'?'الحرف: ':'الحرف: ';
+ document.getElementById('drawGuide').innerText='يلا ارسم '+label+ch;
+ clearCanvas();
+ drawGuideSymbol(ch);
+}
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);lastPt=null}
+function pos(e){
+ const r=canvas.getBoundingClientRect();
+ const t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;
+ return{x:(t.clientX-r.left)*canvas.width/r.width,y:(t.clientY-r.top)*canvas.height/r.height};
+}
+if(canvas&&ctx){
+ canvas.addEventListener('pointerdown',(e)=>{
+  e.preventDefault();
+  drawing=true;
+  if(canvas.setPointerCapture){try{canvas.setPointerCapture(e.pointerId)}catch(_){}}
+  const p=pos(e);
+  lastPt=p;
+  ctx.beginPath();
+  ctx.moveTo(p.x,p.y);
+  ctx.fillStyle='#ff6b6b';
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,4.5,0,Math.PI*2);
+  ctx.fill();
+ });
+ canvas.addEventListener('pointermove',(e)=>{
+  if(!drawing)return;
+  e.preventDefault();
+  const p=pos(e);
+  ctx.lineWidth=9;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.strokeStyle='#ff6b6b';
+  ctx.beginPath();
+  if(lastPt)ctx.moveTo(lastPt.x,lastPt.y);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+  lastPt=p;
+ });
+ const stopDraw=(e)=>{
+  if(e&&canvas.releasePointerCapture){try{canvas.releasePointerCapture(e.pointerId)}catch(_){}}
+  drawing=false;
+  lastPt=null;
+ };
+ canvas.addEventListener('pointerup',stopDraw);
+ canvas.addEventListener('pointercancel',stopDraw);
+ canvas.addEventListener('pointerleave',stopDraw);
+}
+
+function initMemory(){
+ const icons=['🍎','🍌','🐱','🦁','🚗','🐟'];
+ const deck=[...icons,...icons].sort(()=>Math.random()-.5),g=document.getElementById('memoryGrid');
+ g.innerHTML='';memFlipped=[];
+ deck.forEach(icon=>{
+  const c=document.createElement('div');c.className='mem';c.dataset.icon=icon;c.innerText='❔';
+  c.onclick=()=>{
+   if(c.classList.contains('flipped')||memFlipped.length===2)return;
+   c.classList.add('flipped');c.innerText=icon;memFlipped.push(c);
+   if(memFlipped.length===2){
+    if(memFlipped[0].dataset.icon===memFlipped[1].dataset.icon){addPoints(5);memFlipped=[]}
+    else setTimeout(()=>{memFlipped.forEach(x=>{x.classList.remove('flipped');x.innerText='❔'});memFlipped=[]},750);
+   }
+  };
+  g.appendChild(c);
+ });
+}
+
+const juzAmma=[['النبأ',78],['النازعات',79],['عبس',80],['التكوير',81],['الانفطار',82],['المطففين',83],['الانشقاق',84],['البروج',85],['الطارق',86],['الأعلى',87],['الغاشية',88],['الفجر',89],['البلد',90],['الشمس',91],['الليل',92],['الضحى',93],['الشرح',94],['التين',95],['العلق',96],['القدر',97],['البينة',98],['الزلزلة',99],['العاديات',100],['القارعة',101],['التكاثر',102],['العصر',103],['الهمزة',104],['الفيل',105],['قريش',106],['الماعون',107],['الكوثر',108],['الكافرون',109],['النصر',110],['المسد',111],['الإخلاص',112],['الفلق',113],['الناس',114]];
+function setupQuran(){
+ const s=document.getElementById('surahSelect');
+ if(!s||s.options.length)return;
+ juzAmma.forEach(([name,n])=>{const o=document.createElement('option');o.value=n;o.textContent='سورة '+name;s.appendChild(o)});
+ loadSurah(78);
+}
+async function loadSurah(n){
+ const status=document.getElementById('quranStatus'),container=document.getElementById('quranContainer'),audio=document.getElementById('quranAudio');
+ status.innerText='جاري تحميل السورة...';container.innerHTML='';audio.removeAttribute('src');audio.load();
+ try{
+  const [q,a]=await Promise.all([
+   fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`),
+   fetch(`https://api.mp3quran.net/v4/recitations/mahmoud-husary/r1/surahs/${n}`)
+  ]);
+  if(!q.ok||!a.ok)throw new Error('err');
+  const qj=await q.json(),aj=await a.json();
+  const surah=qj.data,verses=surah.ayahs.map(x=>x.text+' ۝'+x.numberInSurah).join(' ');
+  const d=document.createElement('div');d.className='surah';
+  d.innerHTML=`<h3>سورة ${surah.name}</h3><div class="ayah">${verses}</div>`;
+  container.appendChild(d);
+  const file=aj.data.files.mp3_64?.url||aj.data.files.original?.url;
+  if(!file)throw new Error('no audio');
+  audio.src=file;status.innerText='تلاوة الشيخ محمود خليل الحصري – حفص عن عاصم.';audio.load();
+ }catch(e){status.innerText='تعذر تحميل السورة، تأكد من الإنترنت.'}
+}
+
+function normalize(s){return s.trim().replace(/[ـًٌٍَُِّْٰٱ]/g,'').replace(/[،,]/g,' ').replace(/\s+/g,' ')}
+function renderHomework(){
+ const level=levels[userData.level],box=document.getElementById('homeworkQuestions');
+ document.getElementById('hwLevel').innerText=`المستوى: ${level.name} | عدد الأسئلة: ${level.homework.length}`;
+ document.getElementById('hwInstruction').innerText='حل كل الأسئلة ثم اضغط «تأكيد الواجب» لفتح الملاهي.';
+ box.innerHTML='';
+ level.homework.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='hw-question';
+  const label=document.createElement('label');label.textContent=(i+1)+'. '+q.q;
+  const input=document.createElement('input');input.type='text';input.id='hw_'+i;input.autocomplete='off';input.placeholder='اكتب إجابتك هنا';
+  d.append(label,input);box.appendChild(d);
+ });
+ const done=userData.hwDoneDate===today();
+ document.getElementById('hwStatusMsg').innerText=done?'🎉 واجب اليوم متسجل صح والملاهي مفتوحة.':'لسه الواجب مستني إجاباتك.';
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function submitHomework(){
+ const qs=levels[userData.level].homework;let wrong=[];
+ qs.forEach((q,i)=>{
+  const el=document.getElementById('hw_'+i);
+  const ok=q.a.some(a=>normalize(a)===normalize(el.value));
+  el.style.borderColor=ok?'#25a55b':'#e74c3c';
+  if(!ok)wrong.push(i+1);
+ });
+ const msg=document.getElementById('hwStatusMsg');
+ if(wrong.length){msg.style.color='#c0392b';msg.innerText='فيه خطأ في السؤال رقم '+wrong.join(' و');speak('فيه إجابة غلط، حاول تاني');return}
+ if(userData.hwDoneDate!==today()){userData.hwDoneDate=today();addPoints(25)}
+ save();msg.style.color='green';msg.innerText='عاش يا بطل! الواجب كله صح والملاهي اتفتحت 🎉';
+ checkAmusementLock();
+}
+function checkAmusementLock(){
+ const ok=userData&&userData.hwDoneDate===today();
+ document.getElementById('amusementLocked').classList.toggle('hidden',!!ok);
+ document.getElementById('amusementUnlocked').classList.toggle('hidden',!ok);
+}
+
+let gameSpawnTimer=null,gameSpeedMult=1,gameOverFlag=false;
+function clearAmusementTimers(){
+ clearInterval(gameTimer);gameTimer=null;
+ clearTimeout(gameSpawnTimer);gameSpawnTimer=null;
+}
+function triggerGameOver(reason){
+ if(gameOverFlag)return;
+ gameOverFlag=true;
+ clearAmusementTimers();
+ const area=document.getElementById('gameArea');
+ const overlay=document.createElement('div');
+ overlay.className='gameover-overlay';
+ overlay.innerHTML=`
+  <h3>💥 جيم أوفر! أعد من الأول يا بطل 💥</h3>
+  <p style="margin:0;font-size:1.05rem">${reason}</p>
+  <p style="margin:0">الهدايا المجمعة في هذه الجولة: <b>${score}</b></p>
+  <button class="btn gold" onclick="startBalloonGame()">🔄 عيد من الأول</button>
+ `;
+ area.appendChild(overlay);
+ speak('جيم أوفر! أعد من الأول يا بطل','ar-EG');
+}
+function startBalloonGame(){
+ score=0;gameSpeedMult=1;gameOverFlag=false;
+ document.getElementById('gameScore').innerText='0';
+ document.getElementById('gameSpeedLabel').innerText='1.0x';
+ const area=document.getElementById('gameArea');
+ area.innerHTML='';
+ clearAmusementTimers();
+ function spawnEntity(){
+  if(gameOverFlag)return;
+  const roll=Math.random();
+  let kind='gift',icon='🎁';
+  if(roll<0.24){kind='bomb';icon='💣';}
+  else if(roll<0.36){kind='hazard';icon='🪨';}
+  else{kind='gift';icon=['🎁','🎀','🧸','🛍️'][Math.floor(Math.random()*4)];}
+  const el=document.createElement('div');
+  el.className='gift-item';
+  el.textContent=icon;
+  el.style.left=Math.random()*Math.max(0,area.clientWidth-52)+'px';
+  el.style.bottom='0px';
+  el.onclick=()=>{
+   if(gameOverFlag)return;
+   if(kind!=='gift'){
+    el.remove();
+    triggerGameOver('لمست قنبلة أو حاجة غير الهدايا!');
+    return;
+   }
+   score++;
+   document.getElementById('gameScore').innerText=score;
+   if(score%5===0){
+    addPoints(5);
+    gameSpeedMult=Math.min(3.5,+(gameSpeedMult+0.35).toFixed(2));
+    document.getElementById('gameSpeedLabel').innerText=gameSpeedMult.toFixed(1)+'x';
+    speak('عاش يا بطل! خمس هدايا وخدت خمس نقاط والسرعة زادت','ar-EG');
+   }
+   el.remove();
+  };
+  area.appendChild(el);
+  let y=0;
+  const rise=setInterval(()=>{
+   if(gameOverFlag){clearInterval(rise);return;}
+   y+=5.2*gameSpeedMult;
+   el.style.bottom=y+'px';
+   if(y>area.clientHeight){clearInterval(rise);el.remove();}
+  },32);
+  const nextDelay=Math.max(240,Math.round(680/gameSpeedMult));
+  gameSpawnTimer=setTimeout(spawnEntity,nextDelay);
+ }
+ spawnEntity();
+}
+
+function shareProgressWA(){
+ const msg=`إنجاز طالب ${BRAND_NAME} 🌟%0Aالطالب: ${encodeURIComponent(userData.childName)}%0Aالمستوى: ${encodeURIComponent(levels[userData.level].name)}%0Aالنقاط: ${userData.points||0}`;
+ window.open('https://wa.me/?text='+msg,'_blank');
+}
+if(userData)initApp();
+</script>
+</body>
+</html>
